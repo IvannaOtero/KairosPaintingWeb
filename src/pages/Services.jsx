@@ -1,40 +1,182 @@
+import { useTranslation } from 'react-i18next';
+import { Brush, Wrench, Zap } from 'lucide-react';
+
 export default function Services() {
-  const services = [
-    'Interior Painting',
-    'Exterior Painting',
-    'Residential Painting',
-    'Commercial Painting',
-    'Paint Removal & Surface Preparation',
-    'Drywall Installation & Repair',
-    'Drywall Taping & Finishing',
-    'Wall & Ceiling Texturing',
+  const { i18n } = useTranslation();
+
+  const primaryServices = [
+    {
+      en: 'Interior Painting',
+      es: 'Pintura Interior',
+      descEn: 'Professional interior painting for residential and commercial spaces. High-quality finishes that transform any room.',
+      descEs: 'Pintura profesional de interiores para espacios residenciales y comerciales. Acabados de alta calidad que transforman cualquier habitación.',
+      icon: Brush,
+    },
+    {
+      en: 'Exterior Painting',
+      es: 'Pintura Exterior',
+      descEn: 'Durable exterior painting that protects your property while enhancing its curb appeal.',
+      descEs: 'Pintura exterior durable que protege su propiedad mientras mejora su atractivo.',
+      icon: Brush,
+    },
+    {
+      en: 'Residential Painting',
+      es: 'Pintura Residencial',
+      descEn: 'Specialized painting services for homes, ensuring beautiful and lasting results.',
+      descEs: 'Servicios especializados de pintura para hogares, garantizando resultados hermosos y duraderos.',
+      icon: Brush,
+    },
+    {
+      en: 'Commercial Painting',
+      es: 'Pintura Comercial',
+      descEn: 'Large-scale commercial painting projects with professional project management.',
+      descEs: 'Proyectos de pintura comercial a gran escala con gestión profesional.',
+      icon: Brush,
+    },
+  ];
+
+  const additionalServices = [
+    {
+      en: 'Surface Preparation',
+      es: 'Preparación de Superficies',
+      descEn: 'Meticulous surface preparation including paint removal, cleaning, and repair.',
+      descEs: 'Preparación meticulosa de superficies incluyendo remoción de pintura, limpieza y reparación.',
+      icon: Wrench,
+    },
+    {
+      en: 'Drywall Installation & Repair',
+      es: 'Instalación y Reparación de Drywall',
+      descEn: 'Professional drywall installation and repair for smooth, flawless walls.',
+      descEs: 'Instalación y reparación profesional de drywall para paredes suaves y sin defectos.',
+      icon: Wrench,
+    },
+    {
+      en: 'Drywall Finishing',
+      es: 'Acabado de Drywall',
+      descEn: 'Expert taping, mudding, and finishing to achieve perfect wall surfaces.',
+      descEs: 'Enmascarado, barro y acabado experto para lograr superficies de pared perfectas.',
+      icon: Wrench,
+    },
+    {
+      en: 'Texture & Coating',
+      es: 'Textura y Recubrimiento',
+      descEn: 'Wall and ceiling texturing, staining, and specialty coatings.',
+      descEs: 'Textura de paredes y techos, teñido y recubrimientos especializados.',
+      icon: Wrench,
+    },
   ];
 
   return (
-    <main className="pt-20 pb-16">
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <h1 className="text-4xl font-bold text-navy-950 mb-12">Our Services</h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service, i) => (
-            <div
-              key={i}
-              className="bg-blue-100 rounded-lg p-8 border-2 border-dashed border-blue-200 h-40 flex items-center justify-center"
-            >
-              <div className="text-center">
-                <h3 className="text-xl font-semibold text-navy-950">{service}</h3>
-                <p className="text-blue-200 text-sm mt-2">Detailed description coming</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 bg-green-50 border-2 border-green-200 rounded-lg p-8">
-          <p className="text-gray-600 text-center">
-            TODO: Confirm exact scope and safety qualifications for paint removal, demolition, and pressure washing before advertising.
+    <main className="pt-20">
+      {/* Hero Section */}
+      <section className="bg-navy-950 text-white py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            {i18n.language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
+          </h1>
+          <p className="text-lg text-blue-200">
+            {i18n.language === 'es'
+              ? 'Soluciones integrales de pintura y acabados para todo tipo de proyectos'
+              : 'Complete painting and finishing solutions for all types of projects'}
           </p>
         </div>
-      </div>
+      </section>
+
+      {/* Primary Services */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+              {i18n.language === 'es' ? 'Servicios Principales' : 'Primary Services'}
+            </h2>
+            <p className="text-center text-gray-700 text-lg">
+              {i18n.language === 'es'
+                ? 'Lo que hacemos mejor'
+                : 'What we do best'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {primaryServices.map((service, i) => (
+              <div
+                key={i}
+                className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Brush size={24} className="text-navy-950" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                      {i18n.language === 'es' ? service.es : service.en}
+                    </h3>
+                    <p className="text-gray-700">
+                      {i18n.language === 'es' ? service.descEs : service.descEn}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Services */}
+      <section className="bg-blue-100 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+              {i18n.language === 'es' ? 'Servicios Adicionales' : 'Additional Services'}
+            </h2>
+            <p className="text-center text-gray-700 text-lg">
+              {i18n.language === 'es'
+                ? 'Complementamos nuestros servicios de pintura con preparación y acabado de calidad'
+                : 'We complement our painting services with quality preparation and finishing'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {additionalServices.map((service, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Wrench size={24} className="text-navy-950" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                      {i18n.language === 'es' ? service.es : service.en}
+                    </h3>
+                    <p className="text-gray-700">
+                      {i18n.language === 'es' ? service.descEs : service.descEn}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Legal Compliance Note */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
+            <p className="text-yellow-800">
+              <strong>
+                {i18n.language === 'es'
+                  ? 'Nota Legal:'
+                  : 'Legal Note:'}
+              </strong>{' '}
+              {i18n.language === 'es'
+                ? 'Por favor confirme el alcance exacto y las calificaciones de seguridad para remoción de pintura, demolición y limpieza con presión antes de publicar estos servicios.'
+                : 'Please confirm exact scope and safety qualifications for paint removal, demolition, and pressure washing before advertising.'}
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
