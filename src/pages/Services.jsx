@@ -1,8 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { Brush, Wrench, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ScrollReveal, StaggerContainer, StaggerItem, HoverLift } from '../components/Animations';
 
 export default function Services() {
   const { i18n } = useTranslation();
+
+  const preferReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const primaryServices = [
     {
@@ -71,110 +75,132 @@ export default function Services() {
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+          <motion.h1
+            initial={!preferReducedMotion ? { opacity: 0, y: 20 } : { opacity: 1 }}
+            animate={!preferReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1 }}
+            transition={!preferReducedMotion ? { duration: 0.6 } : {}}
+            className="text-4xl md:text-5xl font-bold mb-6"
+          >
             {i18n.language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
-          </h1>
-          <p className="text-lg text-blue-200">
+          </motion.h1>
+          <motion.p
+            initial={!preferReducedMotion ? { opacity: 0, y: 20 } : { opacity: 1 }}
+            animate={!preferReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1 }}
+            transition={!preferReducedMotion ? { delay: 0.2, duration: 0.6 } : {}}
+            className="text-lg text-blue-200"
+          >
             {i18n.language === 'es'
               ? 'Soluciones integrales de pintura y acabados para todo tipo de proyectos'
               : 'Complete painting and finishing solutions for all types of projects'}
-          </p>
+          </motion.p>
         </div>
       </section>
 
       {/* Primary Services */}
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
-              {i18n.language === 'es' ? 'Servicios Principales' : 'Primary Services'}
-            </h2>
-            <p className="text-center text-gray-700 text-lg">
-              {i18n.language === 'es'
-                ? 'Lo que hacemos mejor'
-                : 'What we do best'}
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+                {i18n.language === 'es' ? 'Servicios Principales' : 'Primary Services'}
+              </h2>
+              <p className="text-center text-gray-700 text-lg">
+                {i18n.language === 'es'
+                  ? 'Lo que hacemos mejor'
+                  : 'What we do best'}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {primaryServices.map((service, i) => (
-              <div
-                key={i}
-                className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Brush size={24} className="text-navy-950" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-navy-950 mb-2">
-                      {i18n.language === 'es' ? service.es : service.en}
-                    </h3>
-                    <p className="text-gray-700">
-                      {i18n.language === 'es' ? service.descEs : service.descEn}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <StaggerContainer staggerDelay={0.1}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {primaryServices.map((service, i) => (
+                <StaggerItem key={i}>
+                  <HoverLift lift={8}>
+                    <div className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all">
+                      <div className="flex items-start gap-4">
+                        <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Brush size={24} className="text-navy-950" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                            {i18n.language === 'es' ? service.es : service.en}
+                          </h3>
+                          <p className="text-gray-700">
+                            {i18n.language === 'es' ? service.descEs : service.descEn}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </HoverLift>
+                </StaggerItem>
+              ))}
+            </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Additional Services */}
       <section className="bg-blue-100 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
-              {i18n.language === 'es' ? 'Servicios Adicionales' : 'Additional Services'}
-            </h2>
-            <p className="text-center text-gray-700 text-lg">
-              {i18n.language === 'es'
-                ? 'Complementamos nuestros servicios de pintura con preparación y acabado de calidad'
-                : 'We complement our painting services with quality preparation and finishing'}
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+                {i18n.language === 'es' ? 'Servicios Adicionales' : 'Additional Services'}
+              </h2>
+              <p className="text-center text-gray-700 text-lg">
+                {i18n.language === 'es'
+                  ? 'Complementamos nuestros servicios de pintura con preparación y acabado de calidad'
+                  : 'We complement our painting services with quality preparation and finishing'}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {additionalServices.map((service, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Wrench size={24} className="text-navy-950" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-navy-950 mb-2">
-                      {i18n.language === 'es' ? service.es : service.en}
-                    </h3>
-                    <p className="text-gray-700">
-                      {i18n.language === 'es' ? service.descEs : service.descEn}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <StaggerContainer staggerDelay={0.1}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {additionalServices.map((service, i) => (
+                <StaggerItem key={i}>
+                  <HoverLift lift={6}>
+                    <div className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow">
+                      <div className="flex items-start gap-4">
+                        <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Wrench size={24} className="text-navy-950" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                            {i18n.language === 'es' ? service.es : service.en}
+                          </h3>
+                          <p className="text-gray-700">
+                            {i18n.language === 'es' ? service.descEs : service.descEn}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </HoverLift>
+                </StaggerItem>
+              ))}
+            </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Legal Compliance Note */}
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
-            <p className="text-yellow-800">
-              <strong>
+          <ScrollReveal>
+            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
+              <p className="text-yellow-800">
+                <strong>
+                  {i18n.language === 'es'
+                    ? 'Nota Legal:'
+                    : 'Legal Note:'}
+                </strong>{' '}
                 {i18n.language === 'es'
-                  ? 'Nota Legal:'
-                  : 'Legal Note:'}
-              </strong>{' '}
-              {i18n.language === 'es'
-                ? 'Por favor confirme el alcance exacto y las calificaciones de seguridad para remoción de pintura, demolición y limpieza con presión antes de publicar estos servicios.'
-                : 'Please confirm exact scope and safety qualifications for paint removal, demolition, and pressure washing before advertising.'}
-            </p>
-          </div>
+                  ? 'Por favor confirme el alcance exacto y las calificaciones de seguridad para remoción de pintura, demolición y limpieza con presión antes de publicar estos servicios.'
+                  : 'Please confirm exact scope and safety qualifications for paint removal, demolition, and pressure washing before advertising.'}
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </main>

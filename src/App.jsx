@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -40,6 +41,7 @@ function AppContent() {
         </Routes>
       </div>
       <Footer />
+      <CustomCursor />
     </div>
   );
 }
