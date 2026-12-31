@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "services": "Servicios",
+    "projects": "Nuestros trabajos",
+    "estimate": "Cotización Gratis",
+    "contact": "Contacto"
+  },
+  "cta": {
+    "getEstimate": "Solicita una cotización gratis",
+    "viewWork": "Ver nuestros trabajos",
+    "callNow": "Llama ahora",
+    "requestEstimate": "Solicitar cotización"
+  },
+  "hero": {
+    "headline": "Precisión en cada pincelada. Excelencia en cada acabado.",
+    "subheadline": "Pintura profesional de interiores y exteriores para hogares y negocios en Tacoma y sus alrededores."
+  },
+  "footer": {
+    "phone": "Teléfono",
+    "hours": "Horarios",
+    "serviceAreas": "Áreas de servicio",
+    "privacyPolicy": "Política de Privacidad",
+    "copyrightNotice": "© 2024 Kairos Painting. Todos los derechos reservados."
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "close": "Cerrar"
+  }
+}
