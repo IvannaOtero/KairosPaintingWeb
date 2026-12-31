@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Palette, Building2, Award } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ScrollReveal, StaggerContainer, StaggerItem, HoverLift, BrushReveal } from '../components/Animations';
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -8,6 +10,8 @@ export default function Home() {
   const getLocalizedPath = (path) => {
     return i18n.language === 'es' ? `/es${path === '/' ? '' : path}` : path;
   };
+
+  const preferReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const services = [
     {
@@ -39,13 +43,25 @@ export default function Home() {
       <section className="bg-navy-950 text-white py-20 md:py-32 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight animate-fade-in">
-              {t('hero.headline')}
-            </h1>
-            <p className="text-lg md:text-xl text-blue-200 mb-8 animate-slide-up">
+            <BrushReveal duration={0.8}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                {t('hero.headline')}
+              </h1>
+            </BrushReveal>
+            <motion.p
+              initial={!preferReducedMotion ? { opacity: 0, y: 20 } : { opacity: 1 }}
+              animate={!preferReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1 }}
+              transition={!preferReducedMotion ? { delay: 0.3, duration: 0.6 } : {}}
+              className="text-lg md:text-xl text-blue-200 mb-8"
+            >
               {t('hero.subheadline')}
-            </p>
-            <div className="flex gap-4 flex-col sm:flex-row">
+            </motion.p>
+            <motion.div
+              initial={!preferReducedMotion ? { opacity: 0, y: 20 } : { opacity: 1 }}
+              animate={!preferReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1 }}
+              transition={!preferReducedMotion ? { delay: 0.5, duration: 0.6 } : {}}
+              className="flex gap-4 flex-col sm:flex-row"
+            >
               <Link
                 to={getLocalizedPath('/estimate')}
                 className="px-6 py-3 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors inline-flex items-center gap-2 justify-center group"
@@ -59,51 +75,66 @@ export default function Home() {
               >
                 {t('cta.viewWork')}
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Background accent */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl -z-0" />
+        <motion.div
+          animate={!preferReducedMotion ? { opacity: [0.1, 0.2, 0.1] } : {}}
+          transition={!preferReducedMotion ? { duration: 4, repeat: Infinity } : {}}
+          className="absolute top-0 right-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl -z-0"
+        />
       </section>
 
       {/* Services Overview Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
-              {i18n.language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              {i18n.language === 'es'
-                ? '20 años de experiencia en pintura profesional de calidad superior.'
-                : '20 years of professional painting experience with superior quality.'}
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
+                {i18n.language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                {i18n.language === 'es'
+                  ? '20 años de experiencia en pintura profesional de calidad superior.'
+                  : '20 years of professional painting experience with superior quality.'}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, i) => {
-              const IconComponent = service.icon;
-              return (
-                <div
-                  key={i}
-                  className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all hover:-translate-y-1 group"
-                >
-                  <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-400 transition-colors">
-                    <IconComponent size={24} className="text-navy-950" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-navy-950 mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-700">
-                    {service.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <StaggerContainer>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {services.map((service, i) => {
+                const IconComponent = service.icon;
+                return (
+                  <StaggerItem key={i}>
+                    <HoverLift lift={8}>
+                      <div className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all group">
+                        <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-400 transition-colors">
+                          <IconComponent size={24} className="text-navy-950" />
+                        </div>
+                        <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                          {service.title}
+                        </h3>
+                        <p className="text-gray-700">
+                          {service.description}
+                        </p>
+                      </div>
+                    </HoverLift>
+                  </StaggerItem>
+                );
+              })}
+            </div>
+          </StaggerContainer>
 
-          <div className="text-center mt-12">
+          <motion.div
+            initial={!preferReducedMotion ? { opacity: 0 } : { opacity: 1 }}
+            whileInView={!preferReducedMotion ? { opacity: 1 } : { opacity: 1 }}
+            transition={!preferReducedMotion ? { delay: 0.3 } : {}}
+            viewport={{ once: true }}
+            className="text-center mt-12"
+          >
             <Link
               to={getLocalizedPath('/services')}
               className="inline-flex items-center gap-2 text-green-500 font-semibold hover:gap-3 transition-all"
@@ -111,7 +142,7 @@ export default function Home() {
               {i18n.language === 'es' ? 'Ver todos los servicios' : 'View all services'}
               <ArrowRight size={20} />
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -119,43 +150,65 @@ export default function Home() {
       <section className="bg-blue-100 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-6">
-                {i18n.language === 'es' ? '20 Años de Experiencia' : '20 Years of Experience'}
-              </h2>
-              <p className="text-lg text-gray-700 mb-6">
-                {i18n.language === 'es'
-                  ? 'Hicidrio Guzman ha dedicado dos décadas a perfeccionar el arte de la pintura. Cada proyecto es ejecutado con atención detallada y un compromiso con la excelencia.'
-                  : 'Hicidrio Guzman has dedicated two decades to perfecting the art of painting. Every project is executed with meticulous attention to detail and a commitment to excellence.'}
-              </p>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start gap-3">
-                  <span className="text-green-500 font-bold text-xl mt-1">✓</span>
-                  <span>
-                    {i18n.language === 'es' ? 'Licenciado, asegurado y registrado' : 'Licensed, bonded, and insured'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-green-500 font-bold text-xl mt-1">✓</span>
-                  <span>
-                    {i18n.language === 'es' ? 'Trabajos limpios y profesionales' : 'Clean and professional workmanship'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-green-500 font-bold text-xl mt-1">✓</span>
-                  <span>
-                    {i18n.language === 'es' ? 'Atención excepcional al detalle' : 'Exceptional attention to detail'}
-                  </span>
-                </li>
-              </ul>
-            </div>
+            <ScrollReveal>
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-6">
+                  {i18n.language === 'es' ? '20 Años de Experiencia' : '20 Years of Experience'}
+                </h2>
+                <p className="text-lg text-gray-700 mb-6">
+                  {i18n.language === 'es'
+                    ? 'Hicidrio Guzman ha dedicado dos décadas a perfeccionar el arte de la pintura. Cada proyecto es ejecutado con atención detallada y un compromiso con la excelencia.'
+                    : 'Hicidrio Guzman has dedicated two decades to perfecting the art of painting. Every project is executed with meticulous attention to detail and a commitment to excellence.'}
+                </p>
+                <ul className="space-y-3 text-gray-700">
+                  <motion.li
+                    initial={!preferReducedMotion ? { opacity: 0, x: -20 } : { opacity: 1 }}
+                    whileInView={!preferReducedMotion ? { opacity: 1, x: 0 } : { opacity: 1 }}
+                    transition={!preferReducedMotion ? { delay: 0.1 } : {}}
+                    viewport={{ once: true }}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span>
+                      {i18n.language === 'es' ? 'Licenciado, asegurado y registrado' : 'Licensed, bonded, and insured'}
+                    </span>
+                  </motion.li>
+                  <motion.li
+                    initial={!preferReducedMotion ? { opacity: 0, x: -20 } : { opacity: 1 }}
+                    whileInView={!preferReducedMotion ? { opacity: 1, x: 0 } : { opacity: 1 }}
+                    transition={!preferReducedMotion ? { delay: 0.2 } : {}}
+                    viewport={{ once: true }}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span>
+                      {i18n.language === 'es' ? 'Trabajos limpios y profesionales' : 'Clean and professional workmanship'}
+                    </span>
+                  </motion.li>
+                  <motion.li
+                    initial={!preferReducedMotion ? { opacity: 0, x: -20 } : { opacity: 1 }}
+                    whileInView={!preferReducedMotion ? { opacity: 1, x: 0 } : { opacity: 1 }}
+                    transition={!preferReducedMotion ? { delay: 0.3 } : {}}
+                    viewport={{ once: true }}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span>
+                      {i18n.language === 'es' ? 'Atención excepcional al detalle' : 'Exceptional attention to detail'}
+                    </span>
+                  </motion.li>
+                </ul>
+              </div>
+            </ScrollReveal>
 
             {/* Placeholder for experience image */}
-            <div className="bg-white rounded-lg overflow-hidden shadow-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
-              <p className="text-blue-200 text-center">
-                {i18n.language === 'es' ? 'Imagen de experiencia/equipo' : 'Experience/team image placeholder'}
-              </p>
-            </div>
+            <ScrollReveal delay={0.2}>
+              <div className="bg-white rounded-lg overflow-hidden shadow-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
+                <p className="text-blue-200 text-center">
+                  {i18n.language === 'es' ? 'Imagen de experiencia/equipo' : 'Experience/team image placeholder'}
+                </p>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -163,80 +216,89 @@ export default function Home() {
       {/* Featured Projects Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
-              {i18n.language === 'es' ? 'Proyectos Destacados' : 'Featured Projects'}
-            </h2>
-            <p className="text-lg text-gray-600">
-              {i18n.language === 'es'
-                ? 'Vea ejemplos de nuestro trabajo de calidad.'
-                : 'See examples of our quality work.'}
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
+                {i18n.language === 'es' ? 'Proyectos Destacados' : 'Featured Projects'}
+              </h2>
+              <p className="text-lg text-gray-600">
+                {i18n.language === 'es'
+                  ? 'Vea ejemplos de nuestro trabajo de calidad.'
+                  : 'See examples of our quality work.'}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2].map((i) => (
-              <div
-                key={i}
-                className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow group"
+          <StaggerContainer staggerDelay={0.15}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[1, 2].map((i) => (
+                <StaggerItem key={i}>
+                  <HoverLift lift={12}>
+                    <div className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
+                      <div className="w-full h-72 bg-gray-200 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
+                        <p className="text-gray-400">
+                          {i18n.language === 'es' ? 'Imagen del proyecto' : 'Project image'} {i}
+                        </p>
+                      </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold text-navy-950 mb-2 group-hover:text-green-500 transition-colors">
+                          {i18n.language === 'es' ? 'Proyecto' : 'Project'} {i}
+                        </h3>
+                        <p className="text-gray-600 mb-4">
+                          {i18n.language === 'es'
+                            ? 'Descripción del proyecto y servicios proporcionados.'
+                            : 'Project description and services provided.'}
+                        </p>
+                        <Link
+                          to={getLocalizedPath('/projects')}
+                          className="inline-flex items-center gap-2 text-green-500 font-semibold hover:gap-3 transition-all"
+                        >
+                          {i18n.language === 'es' ? 'Ver más' : 'View more'}
+                          <ArrowRight size={18} />
+                        </Link>
+                      </div>
+                    </div>
+                  </HoverLift>
+                </StaggerItem>
+              ))}
+            </div>
+          </StaggerContainer>
+
+          <ScrollReveal delay={0.3}>
+            <div className="text-center mt-12">
+              <Link
+                to={getLocalizedPath('/projects')}
+                className="inline-block px-8 py-3 border-2 border-green-500 text-green-500 font-semibold rounded hover:bg-green-500/10 transition-colors"
               >
-                <div className="w-full h-72 bg-gray-200 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
-                  <p className="text-gray-400">
-                    {i18n.language === 'es' ? 'Imagen del proyecto' : 'Project image'} {i}
-                  </p>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-navy-950 mb-2 group-hover:text-green-500 transition-colors">
-                    {i18n.language === 'es' ? 'Proyecto' : 'Project'} {i}
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    {i18n.language === 'es'
-                      ? 'Descripción del proyecto y servicios proporcionados.'
-                      : 'Project description and services provided.'}
-                  </p>
-                  <Link
-                    to={getLocalizedPath('/projects')}
-                    className="inline-flex items-center gap-2 text-green-500 font-semibold hover:gap-3 transition-all"
-                  >
-                    {i18n.language === 'es' ? 'Ver más' : 'View more'}
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              to={getLocalizedPath('/projects')}
-              className="inline-block px-8 py-3 border-2 border-green-500 text-green-500 font-semibold rounded hover:bg-green-500/10 transition-colors"
-            >
-              {i18n.language === 'es' ? 'Ver galería completa' : 'View full gallery'}
-            </Link>
-          </div>
+                {i18n.language === 'es' ? 'Ver galería completa' : 'View full gallery'}
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            {i18n.language === 'es'
-              ? '¿Listo para transformar tu espacio?'
-              : 'Ready to transform your space?'}
-          </h2>
-          <p className="text-lg text-blue-200 mb-8">
-            {i18n.language === 'es'
-              ? 'Solicita una cotización gratis hoy. No hay obligación.'
-              : 'Request a free estimate today. No obligation.'}
-          </p>
-          <Link
-            to={getLocalizedPath('/estimate')}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors group"
-          >
-            {t('cta.getEstimate')}
-            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <ScrollReveal>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {i18n.language === 'es'
+                ? '¿Listo para transformar tu espacio?'
+                : 'Ready to transform your space?'}
+            </h2>
+            <p className="text-lg text-blue-200 mb-8">
+              {i18n.language === 'es'
+                ? 'Solicita una cotización gratis hoy. No hay obligación.'
+                : 'Request a free estimate today. No obligation.'}
+            </p>
+            <Link
+              to={getLocalizedPath('/estimate')}
+              className="inline-flex items-center gap-2 px-8 py-3 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors group"
+            >
+              {t('cta.getEstimate')}
+              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
     </main>
