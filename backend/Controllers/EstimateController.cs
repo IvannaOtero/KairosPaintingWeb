@@ -11,18 +11,15 @@ public class EstimateController : ControllerBase
 {
     private readonly IEstimateService _estimateService;
     private readonly ITurnstileService _turnstileService;
-    private readonly ITwilioService _twilioService;
     private readonly ILogger<EstimateController> _logger;
 
     public EstimateController(
         IEstimateService estimateService,
         ITurnstileService turnstileService,
-        ITwilioService twilioService,
         ILogger<EstimateController> logger)
     {
         _estimateService = estimateService;
         _turnstileService = turnstileService;
-        _twilioService = twilioService;
         _logger = logger;
     }
 
@@ -53,20 +50,12 @@ public class EstimateController : ControllerBase
                 });
             }
 
-            // Verify Turnstile captcha
-            if (string.IsNullOrEmpty(request.CaptchaToken))
-            {
-                return BadRequest(new ErrorResponse
-                {
-                    Error = "Captcha verification failed"
-                });
-            }
-
-            var captchaValid = await _turnstileService.VerifyCaptchaAsync(request.CaptchaToken);
+            // Verify Turnstile captcha (skipped when no secret key is configured)
+            var captchaValid = await _turnstileService.VerifyCaptchaAsync(request.CaptchaToken ?? string.Empty);
             if (!captchaValid)
             {
                 _logger.LogWarning("Invalid captcha token from IP: {ClientIp}", clientIp);
-                return BadRequest(new ErrorResponse
+                return StatusCode(StatusCodes.Status403Forbidden, new ErrorResponse
                 {
                     Error = "Captcha verification failed"
                 });
@@ -82,11 +71,8 @@ public class EstimateController : ControllerBase
                 });
             }
 
-            // Process estimate
+            // Process estimate (sends the SMS notification)
             var response = await _estimateService.ProcessEstimateAsync(request);
-
-            // Send SMS notification
-            await _twilioService.SendEstimateNotificationAsync(request);
 
             _logger.LogInformation("Estimate submitted successfully. Request ID: {RequestId}", response.Id);
 

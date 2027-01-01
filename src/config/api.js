@@ -1,6 +1,6 @@
 // API Configuration for backend services
 export const API_CONFIG = {
-  BASE_URL: import.meta.env.VITE_API_URL || 'http://localhost:3001/api',
+  BASE_URL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
   ESTIMATE_ENDPOINT: '/estimate',
   HEALTH_CHECK: '/health',
 };
