@@ -6,37 +6,29 @@ export default {
   ],
   theme: {
     extend: {
-      // Palette pulled from the logo's brush stroke. The navy/blue/green keys are
-      // kept so existing classes keep working; their values are now ink, cream,
-      // and sunshine. "paint" holds the accent colors.
+      // Brand palette: navy, light blue, and lime green, plus shade variations.
       colors: {
         navy: {
-          950: '#2A0F4F',
-          900: '#3B1670',
+          950: '#071629',
+          900: '#0B2038',
+          800: '#12304F',
+          700: '#1C4470',
         },
         blue: {
-          200: '#FFB8A0',
-          100: '#FFF4E6',
+          300: '#CFE2F5',
+          200: '#A9C8E8',
+          100: '#EAF4FF',
+          50: '#F6FAFF',
         },
         green: {
-          400: '#FF7A3D',
-          500: '#FFC93C',
-        },
-        paint: {
-          coral: '#FF4D6D',
-          tangerine: '#FF7A3D',
-          sun: '#FFC93C',
-          mint: '#2EC4B6',
-          sky: '#3A86FF',
-          violet: '#8338EC',
+          400: '#C4FF7A',
+          500: '#A3FF47',
+          600: '#7FD91E',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
-      },
-      backgroundImage: {
-        paint: 'linear-gradient(90deg, #FF4D6D, #FF7A3D, #FFC93C, #2EC4B6, #3A86FF, #8338EC)',
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-in-out',

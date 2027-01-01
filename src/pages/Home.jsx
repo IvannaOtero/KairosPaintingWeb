@@ -41,8 +41,8 @@ export default function Home() {
     <main className="pt-24">
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-20 md:py-32 relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-paint-coral/40 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 left-1/3 w-[32rem] h-[32rem] rounded-full bg-paint-sky/30 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-green-500/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 left-1/3 w-[32rem] h-[32rem] rounded-full bg-blue-200/20 blur-3xl" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
             <BrushReveal duration={0.8}>
