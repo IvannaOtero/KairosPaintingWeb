@@ -42,3 +42,22 @@ section.bg-navy-900 {
   /* Text switches from navy to white at the midpoint so it never sits gray-on-gray. */
   color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #ffffff);
 }
+
+/* Fixed light-on-dark accent colors used outside cards would be unreadable on the light top
+   of a section, so they switch to dark tones on the same midpoint as the body text. */
+section.bg-navy-950 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a9c8e8);
+}
+section.bg-navy-950 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #eaf4ff);
+}
+section.bg-navy-950 .text-green-500:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-green-500:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #2e6b0f clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a3ff47);
+}
+section.bg-navy-950 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *) {
+  border-color: color-mix(in srgb, #2e6b0f clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a3ff47);
+}
