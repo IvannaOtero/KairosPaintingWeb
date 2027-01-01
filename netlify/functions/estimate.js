@@ -101,10 +101,14 @@ async function checkRateLimit(ip) {
   return { allowed: true };
 }
 
-// Skipped when TURNSTILE_SECRET_KEY is not set (local development).
+// Netlify sets CONTEXT to "production" only on the live site. Required settings are enforced there.
+const IS_PRODUCTION = process.env.CONTEXT === 'production';
+
+// Without TURNSTILE_SECRET_KEY, the check is skipped outside production (local development).
 async function verifyCaptcha(token) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
+    if (IS_PRODUCTION) throw new Error('TURNSTILE_SECRET_KEY is not set in production');
     console.warn('Turnstile secret key not configured. Skipping verification.');
     return true;
   }
@@ -148,7 +152,8 @@ function buildEstimateMessage(data) {
   return lines.filter((line) => line !== null).join('\n');
 }
 
-// Does nothing when Twilio settings are missing, so the form still works before SMS is set up.
+// Outside production, missing Twilio settings skip the SMS so the form works during development.
+// Throws on failure so the visitor sees an error instead of a lead that was never delivered.
 async function sendEstimateSms(data) {
   const sid = process.env.TWILIO_ACCOUNT_SID;
   const token = process.env.TWILIO_AUTH_TOKEN;
@@ -156,6 +161,7 @@ async function sendEstimateSms(data) {
   const to = process.env.TWILIO_RECIPIENT_NUMBER || DEFAULT_RECIPIENT;
 
   if (!sid || !token || !from) {
+    if (IS_PRODUCTION) throw new Error('Twilio environment variables are not set in production');
     console.warn('Twilio not configured. SMS not sent.');
     return;
   }
@@ -211,12 +217,8 @@ export default async (req, context) => {
       return json({ error: 'Captcha verification failed' }, 403);
     }
 
-    // Matches the previous backend: an SMS failure is logged but the visitor still gets a success response.
-    try {
-      await sendEstimateSms(data);
-    } catch (error) {
-      console.error('Error sending SMS for estimate request', error);
-    }
+    // A failed SMS returns 500 (via the catch below) so the visitor knows to call instead of assuming it was sent.
+    await sendEstimateSms(data);
 
     console.info('Estimate submitted. Name:', data.name, 'Service:', data.service);
 
