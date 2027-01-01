@@ -21,13 +21,15 @@ public class RateLimitMiddleware
             context.Request.Method == "POST")
         {
             var clientIp = GetClientIpAddress(context);
+
+            // Consume a slot first so the remaining count reflects this request
+            var allowed = rateLimitService.IsAllowed(clientIp);
             var remaining = rateLimitService.GetRemainingRequests(clientIp);
 
-            // Add rate limit headers
             context.Response.Headers["X-RateLimit-Limit"] = "5";
             context.Response.Headers["X-RateLimit-Remaining"] = remaining.ToString();
 
-            if (!rateLimitService.IsAllowed(clientIp))
+            if (!allowed)
             {
                 var retryAfter = rateLimitService.GetRetryAfterSeconds(clientIp);
                 context.Response.Headers["Retry-After"] = retryAfter.ToString();
