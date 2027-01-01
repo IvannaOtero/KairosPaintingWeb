@@ -9,11 +9,6 @@ public class RateLimitService
     private readonly int _maxRequests = 5;
     private readonly TimeSpan _timeWindow = TimeSpan.FromMinutes(1);
 
-    public bool IsRateLimited(string clientId)
-    {
-        return !IsAllowed(clientId);
-    }
-
     public bool IsAllowed(string clientId)
     {
         var now = DateTime.UtcNow;

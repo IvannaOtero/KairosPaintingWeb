@@ -12,20 +12,17 @@ public class EstimateController : ControllerBase
     private readonly IEstimateService _estimateService;
     private readonly ITurnstileService _turnstileService;
     private readonly ITwilioService _twilioService;
-    private readonly RateLimitService _rateLimitService;
     private readonly ILogger<EstimateController> _logger;
 
     public EstimateController(
         IEstimateService estimateService,
         ITurnstileService turnstileService,
         ITwilioService twilioService,
-        RateLimitService rateLimitService,
         ILogger<EstimateController> logger)
     {
         _estimateService = estimateService;
         _turnstileService = turnstileService;
         _twilioService = twilioService;
-        _rateLimitService = rateLimitService;
         _logger = logger;
     }
 
@@ -38,17 +35,6 @@ public class EstimateController : ControllerBase
         try
         {
             var clientIp = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-
-            // Check rate limiting
-            if (_rateLimitService.IsRateLimited(clientIp))
-            {
-                _logger.LogWarning("Rate limit exceeded for IP: {ClientIp}", clientIp);
-                return StatusCode(StatusCodes.Status429TooManyRequests, new ErrorResponse
-                {
-                    Error = "Too many requests. Please try again later.",
-                    RetryAfter = 3600
-                });
-            }
 
             // Validate request
             var validator = new EstimateValidator();
