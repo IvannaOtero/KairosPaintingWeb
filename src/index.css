@@ -38,26 +38,30 @@
    --fade is set in App.jsx. Cards and other inner elements keep their own colors. */
 section.bg-navy-950,
 section.bg-navy-900 {
-  background-color: color-mix(in srgb, #eaf4ff calc((1 - var(--fade, 0)) * 100%), #071629);
-  /* Text switches from navy to white at the midpoint so it never sits gray-on-gray. */
-  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #ffffff);
+  /* Light blue -> medium blue (at the midpoint) -> navy. Going straight from light to navy
+     would pass through a muddy gray. */
+  --section-mid: color-mix(in srgb, #eaf4ff clamp(0%, (0.5 - var(--fade, 0)) * 200%, 100%), #2f6bae);
+  background-color: color-mix(in srgb, #071629 clamp(0%, (var(--fade, 0) - 0.5) * 200%, 100%), var(--section-mid));
+  /* Share of navy text vs. light text. Switches just before the midpoint for contrast. */
+  --text-navy: clamp(0%, (0.45 - var(--fade, 0)) * 10000%, 100%);
+  color: color-mix(in srgb, #071629 var(--text-navy), #ffffff);
 }
 
 /* Fixed light-on-dark accent colors used outside cards would be unreadable on the light top
-   of a section, so they switch to dark tones on the same midpoint as the body text. */
+   of a section, so they switch to dark tones on the same point as the body text. */
 section.bg-navy-950 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *) {
-  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a9c8e8);
+  color: color-mix(in srgb, #071629 var(--text-navy), #a9c8e8);
 }
 section.bg-navy-950 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *) {
-  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #eaf4ff);
+  color: color-mix(in srgb, #071629 var(--text-navy), #eaf4ff);
 }
 section.bg-navy-950 .text-green-500:not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 .text-green-500:not(.bg-navy-800, .bg-navy-800 *) {
-  color: color-mix(in srgb, #2e6b0f clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a3ff47);
+  color: color-mix(in srgb, #2e6b0f var(--text-navy), #a3ff47);
 }
 section.bg-navy-950 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *) {
-  border-color: color-mix(in srgb, #2e6b0f clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #a3ff47);
+  border-color: color-mix(in srgb, #2e6b0f var(--text-navy), #a3ff47);
 }

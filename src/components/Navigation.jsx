@@ -36,8 +36,7 @@ export default function Navigation() {
       className="fixed top-0 left-0 right-0 z-50 bg-blue-100 text-navy-950 border-b border-blue-200 shadow-lg"
     >
       <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
-        {/* Logo: white tile keeps the logo's background readable on navy */}
-        <Link to={getLocalizedPath('/')} className="flex items-center gap-2 bg-white rounded-xl px-2">
+        <Link to={getLocalizedPath('/')} className="flex items-center gap-2">
           <img src={logo} alt="Kairos Painting" className="h-20 md:h-24 w-auto -my-2" />
         </Link>
 
