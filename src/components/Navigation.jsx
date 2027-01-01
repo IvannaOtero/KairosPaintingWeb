@@ -32,10 +32,10 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-blue-100 shadow-md">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-950 border-b border-blue-200/20 shadow-lg">
       <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
-        {/* Logo */}
-        <Link to={getLocalizedPath('/')} className="flex items-center gap-2">
+        {/* Logo: white tile keeps the logo's background readable on navy */}
+        <Link to={getLocalizedPath('/')} className="flex items-center gap-2 bg-white rounded-xl px-2">
           <img src={logo} alt="Kairos Painting" className="h-20 md:h-24 w-auto -my-2" />
         </Link>
 
@@ -47,8 +47,8 @@ export default function Navigation() {
               to={getLocalizedPath(link.path)}
               className={`text-sm font-bold uppercase tracking-wide transition-colors ${
                 isActive(link.path)
-                  ? 'text-navy-700 underline decoration-4 decoration-green-600 underline-offset-8'
-                  : 'text-navy-950 hover:text-navy-700'
+                  ? 'text-green-500 underline decoration-4 decoration-green-500 underline-offset-8'
+                  : 'text-white hover:text-blue-200'
               }`}
             >
               {link.label}
@@ -60,13 +60,13 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleLanguage}
-            className="text-sm font-bold text-navy-950 hover:text-navy-700 transition-colors"
+            className="text-sm font-bold text-white hover:text-blue-200 transition-colors"
           >
             {i18n.language === 'en' ? 'ES' : 'EN'}
           </button>
           <Link
             to={getLocalizedPath('/estimate')}
-            className="hidden md:inline-block px-5 py-2.5 bg-navy-950 text-green-500 font-bold rounded-full hover:bg-navy-700 hover:text-green-400 transition-colors"
+            className="hidden md:inline-block px-5 py-2.5 bg-green-500 text-navy-950 font-bold rounded-full hover:bg-green-400 transition-colors"
           >
             {t('nav.estimate')}
           </Link>
@@ -74,7 +74,7 @@ export default function Navigation() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-navy-950"
+            className="md:hidden text-white"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

@@ -94,10 +94,10 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4">
           <ScrollReveal>
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 {i18n.language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
               </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <p className="text-lg text-blue-200 max-w-2xl mx-auto">
                 {i18n.language === 'es'
                   ? '20 años de experiencia en pintura profesional de calidad superior.'
                   : '20 years of professional painting experience with superior quality.'}
@@ -112,14 +112,14 @@ export default function Home() {
                 return (
                   <StaggerItem key={i}>
                     <HoverLift lift={8}>
-                      <div className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all group">
+                      <div className="bg-navy-800 border border-blue-200/20 rounded-lg p-8 hover:border-green-500 hover:shadow-lg hover:shadow-green-500/10 transition-all group">
                         <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-400 transition-colors">
                           <IconComponent size={24} className="text-navy-950" />
                         </div>
-                        <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                        <h3 className="text-xl font-semibold text-white mb-2">
                           {service.title}
                         </h3>
-                        <p className="text-gray-700">
+                        <p className="text-blue-200">
                           {service.description}
                         </p>
                       </div>
@@ -139,7 +139,7 @@ export default function Home() {
           >
             <Link
               to={getLocalizedPath('/services')}
-              className="inline-flex items-center gap-2 text-navy-950 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 text-green-500 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
             >
               {i18n.language === 'es' ? 'Ver todos los servicios' : 'View all services'}
               <ArrowRight size={20} />
@@ -149,20 +149,20 @@ export default function Home() {
       </section>
 
       {/* 20 Years Experience Section */}
-      <section className="bg-blue-100 py-16 md:py-24">
+      <section className="bg-navy-900 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <ScrollReveal>
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
                   {i18n.language === 'es' ? '20 Años de Experiencia' : '20 Years of Experience'}
                 </h2>
-                <p className="text-lg text-gray-700 mb-6">
+                <p className="text-lg text-blue-200 mb-6">
                   {i18n.language === 'es'
                     ? 'Hicidrio Guzman ha dedicado dos décadas a perfeccionar el arte de la pintura. Cada proyecto es ejecutado con atención detallada y un compromiso con la excelencia.'
                     : 'Hicidrio Guzman has dedicated two decades to perfecting the art of painting. Every project is executed with meticulous attention to detail and a commitment to excellence.'}
                 </p>
-                <ul className="space-y-3 text-gray-700">
+                <ul className="space-y-3 text-blue-200">
                   <motion.li
                     initial={!preferReducedMotion ? { opacity: 0, x: -20 } : { opacity: 1 }}
                     whileInView={!preferReducedMotion ? { opacity: 1, x: 0 } : { opacity: 1 }}
@@ -205,8 +205,8 @@ export default function Home() {
 
             {/* Placeholder for experience image */}
             <ScrollReveal delay={0.2}>
-              <div className="bg-white rounded-lg overflow-hidden shadow-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
-                <p className="text-gray-600 text-center">
+              <div className="bg-navy-800 rounded-lg overflow-hidden shadow-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200/40">
+                <p className="text-blue-200 text-center">
                   {i18n.language === 'es' ? 'Imagen de experiencia/equipo' : 'Experience/team image placeholder'}
                 </p>
               </div>
@@ -220,10 +220,10 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4">
           <ScrollReveal>
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 {i18n.language === 'es' ? 'Proyectos Destacados' : 'Featured Projects'}
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-blue-200">
                 {i18n.language === 'es'
                   ? 'Vea ejemplos de nuestro trabajo de calidad.'
                   : 'See examples of our quality work.'}
@@ -236,24 +236,24 @@ export default function Home() {
               {[1, 2].map((i) => (
                 <StaggerItem key={i}>
                   <HoverLift lift={12}>
-                    <div className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
-                      <div className="w-full h-72 bg-gray-200 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
-                        <p className="text-gray-400">
+                    <div className="bg-navy-800 border border-blue-200/20 rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:border-green-500 transition-all group">
+                      <div className="w-full h-72 bg-navy-900 border-2 border-dashed border-blue-200/30 flex items-center justify-center overflow-hidden">
+                        <p className="text-blue-200/60">
                           {i18n.language === 'es' ? 'Imagen del proyecto' : 'Project image'} {i}
                         </p>
                       </div>
                       <div className="p-6">
-                        <h3 className="text-xl font-semibold text-navy-950 mb-2 group-hover:underline decoration-green-500 decoration-2 underline-offset-4 transition-all">
+                        <h3 className="text-xl font-semibold text-white mb-2 group-hover:underline decoration-green-500 decoration-2 underline-offset-4 transition-all">
                           {i18n.language === 'es' ? 'Proyecto' : 'Project'} {i}
                         </h3>
-                        <p className="text-gray-600 mb-4">
+                        <p className="text-blue-200 mb-4">
                           {i18n.language === 'es'
                             ? 'Descripción del proyecto y servicios proporcionados.'
                             : 'Project description and services provided.'}
                         </p>
                         <Link
                           to={getLocalizedPath('/projects')}
-                          className="inline-flex items-center gap-2 text-navy-950 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
+                          className="inline-flex items-center gap-2 text-green-500 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
                         >
                           {i18n.language === 'es' ? 'Ver más' : 'View more'}
                           <ArrowRight size={18} />
@@ -270,7 +270,7 @@ export default function Home() {
             <div className="text-center mt-12">
               <Link
                 to={getLocalizedPath('/projects')}
-                className="inline-block px-8 py-3 border-2 border-navy-950 text-navy-950 font-semibold rounded hover:bg-green-500 transition-colors"
+                className="inline-block px-8 py-3 border-2 border-green-500 text-green-500 font-semibold rounded hover:bg-green-500 hover:text-navy-950 transition-colors"
               >
                 {i18n.language === 'es' ? 'Ver galería completa' : 'View full gallery'}
               </Link>

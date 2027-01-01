@@ -101,10 +101,10 @@ export default function Services() {
         <div className="max-w-6xl mx-auto px-4">
           <ScrollReveal>
             <div className="mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 text-center">
                 {i18n.language === 'es' ? 'Servicios Principales' : 'Primary Services'}
               </h2>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-center text-blue-200 text-lg">
                 {i18n.language === 'es'
                   ? 'Lo que hacemos mejor'
                   : 'What we do best'}
@@ -117,16 +117,16 @@ export default function Services() {
               {primaryServices.map((service, i) => (
                 <StaggerItem key={i}>
                   <HoverLift lift={8}>
-                    <div className="bg-blue-100 rounded-lg p-8 hover:shadow-lg transition-all">
+                    <div className="bg-navy-800 border border-blue-200/20 rounded-lg p-8 hover:border-green-500 hover:shadow-lg transition-all">
                       <div className="flex items-start gap-4">
                         <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
                           <Brush size={24} className="text-navy-950" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                          <h3 className="text-xl font-semibold text-white mb-2">
                             {i18n.language === 'es' ? service.es : service.en}
                           </h3>
-                          <p className="text-gray-700">
+                          <p className="text-blue-200">
                             {i18n.language === 'es' ? service.descEs : service.descEn}
                           </p>
                         </div>
@@ -141,14 +141,14 @@ export default function Services() {
       </section>
 
       {/* Additional Services */}
-      <section className="bg-blue-100 py-16 md:py-24">
+      <section className="bg-navy-900 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <ScrollReveal>
             <div className="mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-2 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 text-center">
                 {i18n.language === 'es' ? 'Servicios Adicionales' : 'Additional Services'}
               </h2>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-center text-blue-200 text-lg">
                 {i18n.language === 'es'
                   ? 'Complementamos nuestros servicios de pintura con preparación y acabado de calidad'
                   : 'We complement our painting services with quality preparation and finishing'}
@@ -161,16 +161,16 @@ export default function Services() {
               {additionalServices.map((service, i) => (
                 <StaggerItem key={i}>
                   <HoverLift lift={6}>
-                    <div className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow">
+                    <div className="bg-navy-800 border border-blue-200/20 rounded-lg p-8 hover:border-green-500 hover:shadow-lg transition-all">
                       <div className="flex items-start gap-4">
                         <div className="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
                           <Wrench size={24} className="text-navy-950" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-xl font-semibold text-navy-950 mb-2">
+                          <h3 className="text-xl font-semibold text-white mb-2">
                             {i18n.language === 'es' ? service.es : service.en}
                           </h3>
-                          <p className="text-gray-700">
+                          <p className="text-blue-200">
                             {i18n.language === 'es' ? service.descEs : service.descEn}
                           </p>
                         </div>
@@ -188,8 +188,8 @@ export default function Services() {
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4">
           <ScrollReveal>
-            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
-              <p className="text-yellow-800">
+            <div className="bg-navy-800 border-l-4 border-green-500 p-6 rounded">
+              <p className="text-blue-100">
                 <strong>
                   {i18n.language === 'es'
                     ? 'Nota Legal:'

@@ -13,6 +13,8 @@
   }
 
   body {
+    background-color: #071629;
+    color: #ffffff;
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
