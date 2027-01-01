@@ -137,7 +137,7 @@ export default function Home() {
           >
             <Link
               to={getLocalizedPath('/services')}
-              className="inline-flex items-center gap-2 text-green-500 font-semibold hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 text-navy-950 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
             >
               {i18n.language === 'es' ? 'Ver todos los servicios' : 'View all services'}
               <ArrowRight size={20} />
@@ -168,7 +168,7 @@ export default function Home() {
                     viewport={{ once: true }}
                     className="flex items-start gap-3"
                   >
-                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-green-500 text-navy-950 text-sm font-bold flex items-center justify-center">✓</span>
                     <span>
                       {i18n.language === 'es' ? 'Licenciado, asegurado y registrado' : 'Licensed, bonded, and insured'}
                     </span>
@@ -180,7 +180,7 @@ export default function Home() {
                     viewport={{ once: true }}
                     className="flex items-start gap-3"
                   >
-                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-green-500 text-navy-950 text-sm font-bold flex items-center justify-center">✓</span>
                     <span>
                       {i18n.language === 'es' ? 'Trabajos limpios y profesionales' : 'Clean and professional workmanship'}
                     </span>
@@ -192,7 +192,7 @@ export default function Home() {
                     viewport={{ once: true }}
                     className="flex items-start gap-3"
                   >
-                    <span className="text-green-500 font-bold text-xl mt-1">✓</span>
+                    <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-green-500 text-navy-950 text-sm font-bold flex items-center justify-center">✓</span>
                     <span>
                       {i18n.language === 'es' ? 'Atención excepcional al detalle' : 'Exceptional attention to detail'}
                     </span>
@@ -204,7 +204,7 @@ export default function Home() {
             {/* Placeholder for experience image */}
             <ScrollReveal delay={0.2}>
               <div className="bg-white rounded-lg overflow-hidden shadow-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
-                <p className="text-blue-200 text-center">
+                <p className="text-gray-600 text-center">
                   {i18n.language === 'es' ? 'Imagen de experiencia/equipo' : 'Experience/team image placeholder'}
                 </p>
               </div>
@@ -241,7 +241,7 @@ export default function Home() {
                         </p>
                       </div>
                       <div className="p-6">
-                        <h3 className="text-xl font-semibold text-navy-950 mb-2 group-hover:text-green-500 transition-colors">
+                        <h3 className="text-xl font-semibold text-navy-950 mb-2 group-hover:underline decoration-green-500 decoration-2 underline-offset-4 transition-all">
                           {i18n.language === 'es' ? 'Proyecto' : 'Project'} {i}
                         </h3>
                         <p className="text-gray-600 mb-4">
@@ -251,7 +251,7 @@ export default function Home() {
                         </p>
                         <Link
                           to={getLocalizedPath('/projects')}
-                          className="inline-flex items-center gap-2 text-green-500 font-semibold hover:gap-3 transition-all"
+                          className="inline-flex items-center gap-2 text-navy-950 font-semibold underline decoration-green-500 decoration-2 underline-offset-4 hover:gap-3 transition-all"
                         >
                           {i18n.language === 'es' ? 'Ver más' : 'View more'}
                           <ArrowRight size={18} />
@@ -268,7 +268,7 @@ export default function Home() {
             <div className="text-center mt-12">
               <Link
                 to={getLocalizedPath('/projects')}
-                className="inline-block px-8 py-3 border-2 border-green-500 text-green-500 font-semibold rounded hover:bg-green-500/10 transition-colors"
+                className="inline-block px-8 py-3 border-2 border-navy-950 text-navy-950 font-semibold rounded hover:bg-green-500 transition-colors"
               >
                 {i18n.language === 'es' ? 'Ver galería completa' : 'View full gallery'}
               </Link>

@@ -70,10 +70,10 @@ export default function Projects() {
 
                 {/* Project Info */}
                 <div className="p-6">
-                  <p className="text-sm font-semibold text-green-500 mb-2">
+                  <p className="text-sm font-semibold text-navy-950 bg-green-500 inline-block px-2 py-0.5 rounded mb-2">
                     {project.service}
                   </p>
-                  <h3 className="text-lg font-semibold text-navy-950 mb-3 group-hover:text-green-500 transition-colors">
+                  <h3 className="text-lg font-semibold text-navy-950 mb-3 group-hover:underline decoration-green-500 decoration-2 underline-offset-4 transition-all">
                     {i18n.language === 'es' ? 'Proyecto' : 'Project'} {project.id}
                   </h3>
                   <p className="text-gray-600 text-sm mb-4">
@@ -81,7 +81,7 @@ export default function Projects() {
                       ? 'Descripción breve del proyecto y los trabajos realizados.'
                       : 'Brief description of the project and work completed.'}
                   </p>
-                  <button className="text-green-500 font-semibold text-sm hover:text-green-600 transition-colors">
+                  <button className="text-navy-950 font-semibold text-sm underline decoration-green-500 decoration-2 underline-offset-4 hover:decoration-navy-950 transition-colors">
                     {i18n.language === 'es' ? 'Ver detalles' : 'View details'}
                   </button>
                 </div>

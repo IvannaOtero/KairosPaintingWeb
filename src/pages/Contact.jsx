@@ -52,7 +52,7 @@ export default function Contact() {
                   </h3>
                   <a
                     href="tel:+12535718426"
-                    className="text-green-500 hover:text-green-600 font-medium text-lg"
+                    className="text-navy-950 font-medium text-lg underline decoration-green-500 decoration-2 underline-offset-4 hover:decoration-navy-950 transition-colors"
                   >
                     (253) 571-8426
                   </a>
@@ -114,7 +114,7 @@ export default function Contact() {
 
             {/* Map Placeholder */}
             <div className="bg-blue-100 rounded-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
-              <p className="text-blue-200 text-center">
+              <p className="text-gray-700 text-center">
                 {i18n.language === 'es'
                   ? 'Mapa de ubicación (próximamente)'
                   : 'Location map (coming soon)'}

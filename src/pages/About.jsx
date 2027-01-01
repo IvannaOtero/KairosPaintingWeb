@@ -66,7 +66,7 @@ export default function About() {
 
             {/* Placeholder for owner portrait */}
             <div className="bg-blue-100 rounded-lg h-80 flex items-center justify-center border-2 border-dashed border-blue-200">
-              <p className="text-blue-200 text-center">
+              <p className="text-gray-700 text-center">
                 {i18n.language === 'es' ? 'Retrato del propietario' : 'Owner portrait placeholder'}
               </p>
             </div>

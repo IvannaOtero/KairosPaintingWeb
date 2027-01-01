@@ -10,7 +10,6 @@ import Projects from './pages/Projects';
 import Estimate from './pages/Estimate';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
-import './App.css';
 
 function AppContent() {
   return (
