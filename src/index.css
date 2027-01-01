@@ -33,3 +33,12 @@
 #root {
   min-height: 100vh;
 }
+
+/* Page sections fade from light blue (top) to navy (bottom) as the user scrolls.
+   --fade is set in App.jsx. Cards and other inner elements keep their own colors. */
+section.bg-navy-950,
+section.bg-navy-900 {
+  background-color: color-mix(in srgb, #eaf4ff calc((1 - var(--fade, 0)) * 100%), #071629);
+  /* Text switches from navy to white at the midpoint so it never sits gray-on-gray. */
+  color: color-mix(in srgb, #071629 clamp(0%, (0.5 - var(--fade, 0)) * 10000%, 100%), #ffffff);
+}

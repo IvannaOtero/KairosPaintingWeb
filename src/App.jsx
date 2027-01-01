@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
@@ -11,6 +12,22 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 
 function AppContent() {
+  // Sets --fade from 0 (top of page) to 1 (bottom); index.css uses it to fade sections.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const fade = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      document.documentElement.style.setProperty('--fade', fade.toFixed(3));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navigation />
