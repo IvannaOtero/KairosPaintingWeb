@@ -60,7 +60,7 @@ public class TwilioService : ITwilioService
 
     private string BuildEstimateMessage(EstimateRequest request)
     {
-        var serviceDisplay = request.Service switch
+        var serviceDisplay = request.Service.ToLowerInvariant() switch
         {
             "interior" => "Interior Painting",
             "exterior" => "Exterior Painting",
@@ -72,7 +72,7 @@ public class TwilioService : ITwilioService
             _ => request.Service
         };
 
-        var projectType = request.ProjectType == "residential" ? "Residential" : "Commercial";
+        var projectType = request.ProjectType?.ToLowerInvariant() == "residential" ? "Residential" : "Commercial";
         var contact = request.PreferredContact ?? "phone";
 
         return $@"New Estimate Request:

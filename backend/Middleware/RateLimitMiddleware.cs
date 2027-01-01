@@ -49,21 +49,11 @@ public class RateLimitMiddleware
         await _next(context);
     }
 
-    private string GetClientIpAddress(HttpContext context)
+    // Uses the socket address only. Forwarded headers are client-controlled and
+    // would let callers rotate IPs to bypass the limit. Behind a reverse proxy,
+    // enable ASP.NET forwarded-headers handling so RemoteIpAddress is the real client.
+    private static string GetClientIpAddress(HttpContext context)
     {
-        // Check for X-Forwarded-For header (behind proxy)
-        if (context.Request.Headers.TryGetValue("X-Forwarded-For", out var forwarded))
-        {
-            return forwarded.ToString().Split(',')[0].Trim();
-        }
-
-        // Check for X-Real-IP header
-        if (context.Request.Headers.TryGetValue("X-Real-IP", out var realIp))
-        {
-            return realIp.ToString();
-        }
-
-        // Fall back to connection remote IP
         return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
     }
 }
