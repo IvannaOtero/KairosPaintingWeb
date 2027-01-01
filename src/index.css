@@ -40,10 +40,10 @@ section.bg-navy-950,
 section.bg-navy-900 {
   /* Light blue -> medium blue (at the midpoint) -> navy. Going straight from light to navy
      would pass through a muddy gray. */
-  --section-mid: color-mix(in srgb, #eaf4ff clamp(0%, (0.5 - var(--fade, 0)) * 200%, 100%), #2f6bae);
+  --section-mid: color-mix(in srgb, #eaf4ff clamp(0%, (0.5 - var(--fade, 0)) * 200%, 100%), #1c4470);
   background-color: color-mix(in srgb, #071629 clamp(0%, (var(--fade, 0) - 0.5) * 200%, 100%), var(--section-mid));
-  /* Share of navy text vs. light text. Switches just before the midpoint for contrast. */
-  --text-navy: clamp(0%, (0.45 - var(--fade, 0)) * 10000%, 100%);
+  /* Share of navy text vs. light text. Switches early enough to keep navy text readable. */
+  --text-navy: clamp(0%, (0.35 - var(--fade, 0)) * 10000%, 100%);
   color: color-mix(in srgb, #071629 var(--text-navy), #ffffff);
 }
 
