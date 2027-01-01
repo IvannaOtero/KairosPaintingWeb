@@ -1,13 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/KairosPaintingLogo.png';
 
+// Header fades from light blue (top of page) to navy as the user scrolls.
+const LIGHT_BLUE = [234, 244, 255];
+const NAVY = [7, 22, 41];
+const WHITE = [255, 255, 255];
+const LIME = [163, 255, 71];
+const FADE_DISTANCE = 250;
+
+const mixColor = (from, to, t) =>
+  `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * t)).join(',')})`;
+
 export default function Navigation() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrollProgress(Math.min(window.scrollY / FADE_DISTANCE, 1));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'en' ? 'es' : 'en';
@@ -32,7 +52,10 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-950 border-b border-blue-200/20 shadow-lg">
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 border-b border-blue-200/20 shadow-lg"
+      style={{ backgroundColor: mixColor(LIGHT_BLUE, NAVY, scrollProgress) }}
+    >
       <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
         {/* Logo: white tile keeps the logo's background readable on navy */}
         <Link to={getLocalizedPath('/')} className="flex items-center gap-2 bg-white rounded-xl px-2">
@@ -45,11 +68,14 @@ export default function Navigation() {
             <Link
               key={link.path}
               to={getLocalizedPath(link.path)}
-              className={`text-sm font-bold uppercase tracking-wide transition-colors ${
+              className={`text-sm font-bold uppercase tracking-wide ${
                 isActive(link.path)
-                  ? 'text-green-500 underline decoration-4 decoration-green-500 underline-offset-8'
-                  : 'text-white hover:text-blue-200'
+                  ? 'underline decoration-4 decoration-green-500 underline-offset-8'
+                  : 'hover:opacity-70'
               }`}
+              style={{
+                color: mixColor(NAVY, isActive(link.path) ? LIME : WHITE, scrollProgress),
+              }}
             >
               {link.label}
             </Link>
@@ -60,7 +86,8 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleLanguage}
-            className="text-sm font-bold text-white hover:text-blue-200 transition-colors"
+            className="text-sm font-bold hover:opacity-70"
+            style={{ color: mixColor(NAVY, WHITE, scrollProgress) }}
           >
             {i18n.language === 'en' ? 'ES' : 'EN'}
           </button>
@@ -74,7 +101,8 @@ export default function Navigation() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white"
+            className="md:hidden"
+            style={{ color: mixColor(NAVY, WHITE, scrollProgress) }}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
