@@ -7,17 +7,9 @@ export default function CustomCursor() {
   const dotRef = useRef(null);
 
   useEffect(() => {
-    // Check if device has touch capability
-    const isTouchDevice = () => {
-      return (
-        (typeof window !== 'undefined' &&
-          'ontouchstart' in window) ||
-        (typeof navigator !== 'undefined' &&
-          navigator.maxTouchPoints > 0)
-      );
-    };
-
-    if (isTouchDevice()) {
+    // Only run on devices with a precise hover pointer (matches the CSS rule below).
+    // Checking maxTouchPoints is unreliable: many laptops report touch points.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       return;
     }
 
@@ -26,6 +18,7 @@ export default function CustomCursor() {
 
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+        cursorRef.current.style.opacity = '1';
       }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
@@ -39,9 +32,10 @@ export default function CustomCursor() {
       }
     };
 
-    const handleMouseLeave = () => {
-      setIsHovering(false);
-      if (cursorRef.current) {
+    const handleMouseLeave = (e) => {
+      // relatedTarget is null when the pointer leaves the browser window
+      if (e.relatedTarget === null && cursorRef.current) {
+        setIsHovering(false);
         cursorRef.current.style.opacity = '0';
       }
     };
@@ -56,12 +50,12 @@ export default function CustomCursor() {
 
     window.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseenter', handleMouseEnter);
-    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('mouseout', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseenter', handleMouseEnter);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('mouseout', handleMouseLeave);
       hoverElements.forEach((element) => {
         element.removeEventListener('mouseenter', () => setIsHovering(true));
         element.removeEventListener('mouseleave', () => setIsHovering(false));
@@ -83,7 +77,7 @@ export default function CustomCursor() {
       {/* Custom cursor ring */}
       <div
         ref={cursorRef}
-        className="fixed w-8 h-8 border-2 border-green-400 rounded-full pointer-events-none z-50 opacity-0 transition-opacity duration-300"
+        className="fixed w-8 h-8 border-2 border-white mix-blend-difference rounded-full pointer-events-none z-50 opacity-0 transition-opacity duration-300"
         style={{
           transform: `translate(${mousePosition.x - 15}px, ${mousePosition.y - 15}px)`,
           boxShadow: isHovering ? '0 0 15px rgba(163, 255, 71, 0.5)' : 'none',
@@ -94,7 +88,7 @@ export default function CustomCursor() {
       {/* Custom cursor dot */}
       <div
         ref={dotRef}
-        className="fixed w-2 h-2 bg-green-400 rounded-full pointer-events-none z-50 opacity-0 transition-opacity duration-300"
+        className="fixed w-2 h-2 bg-white mix-blend-difference rounded-full pointer-events-none z-50 transition-opacity duration-300"
         style={{
           transform: `translate(${mousePosition.x - 4}px, ${mousePosition.y - 4}px)`,
           opacity: isHovering ? 0.7 : 0.4,
