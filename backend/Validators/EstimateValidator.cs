@@ -48,7 +48,7 @@ public class EstimateValidator : AbstractValidator<EstimateRequest>
         RuleFor(x => x.Service)
             .NotEmpty()
             .WithMessage("Service is required")
-            .Must(s => AllowedServices.Contains(s.ToLower()))
+            .Must(s => s != null && AllowedServices.Contains(s.ToLower()))
             .WithMessage("Invalid service selected");
 
         // Custom service validation
@@ -61,21 +61,21 @@ public class EstimateValidator : AbstractValidator<EstimateRequest>
         RuleFor(x => x.Phone)
             .NotEmpty()
             .WithMessage("Phone number is required")
-            .Must(p => Regex.Replace(p, @"\D", "").Length >= 10)
+            .Must(p => p != null && Regex.Replace(p, @"\D", "").Length >= 10)
             .WithMessage("Phone number must have at least 10 digits");
 
         // Location validation
         RuleFor(x => x.Location)
             .NotEmpty()
             .WithMessage("Location is required")
-            .Must(l => AllowedLocations.Contains(l))
+            .Must(l => l != null && AllowedLocations.Contains(l))
             .WithMessage("Invalid location selected");
 
         // Project type validation
         RuleFor(x => x.ProjectType)
             .NotEmpty()
             .WithMessage("Project type is required")
-            .Must(pt => AllowedProjectTypes.Contains(pt.ToLower()))
+            .Must(pt => pt != null && AllowedProjectTypes.Contains(pt.ToLower()))
             .WithMessage("Invalid project type selected");
 
         // Preferred contact validation

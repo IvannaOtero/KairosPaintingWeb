@@ -8,7 +8,6 @@ namespace KairosPainting.API.Services;
 
 public interface ITwilioService
 {
-    Task SendEstimateNotificationAsync(EstimateRequest request);
     Task<(bool Success, string? Error)> SendEstimateSmsAsync(EstimateRequest request);
 }
 
@@ -21,11 +20,6 @@ public class TwilioService : ITwilioService
     {
         _settings = settings.Value;
         _logger = logger;
-    }
-
-    public async Task SendEstimateNotificationAsync(EstimateRequest request)
-    {
-        await SendEstimateSmsAsync(request);
     }
 
     public async Task<(bool Success, string? Error)> SendEstimateSmsAsync(EstimateRequest request)

@@ -35,7 +35,7 @@ public class TwilioSettings
     public string AccountSid { get; set; } = string.Empty;
     public string AuthToken { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
-    public string RecipientNumber { get; set; } = "(253) 571-8426";
+    public string RecipientNumber { get; set; } = "+12535718426";
 }
 
 public class TurnstileSettings
