@@ -32,11 +32,11 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm bg-navy-950/80">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
+      <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
         {/* Logo */}
         <Link to={getLocalizedPath('/')} className="flex items-center gap-2">
-          <img src={logo} alt="Kairos Painting" className="h-10 w-auto" />
+          <img src={logo} alt="Kairos Painting" className="h-20 md:h-24 w-auto -my-2" />
         </Link>
 
         {/* Desktop Menu */}
@@ -45,10 +45,10 @@ export default function Navigation() {
             <Link
               key={link.path}
               to={getLocalizedPath(link.path)}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-sm font-bold uppercase tracking-wide transition-colors ${
                 isActive(link.path)
-                  ? 'text-green-500'
-                  : 'text-white hover:text-green-500'
+                  ? 'text-paint-violet underline decoration-4 decoration-green-500 underline-offset-8'
+                  : 'text-navy-950 hover:text-paint-violet'
               }`}
             >
               {link.label}
@@ -60,13 +60,13 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleLanguage}
-            className="text-sm font-medium text-white hover:text-green-500 transition-colors"
+            className="text-sm font-bold text-navy-950 hover:text-paint-violet transition-colors"
           >
             {i18n.language === 'en' ? 'ES' : 'EN'}
           </button>
           <Link
             to={getLocalizedPath('/estimate')}
-            className="hidden md:inline-block px-4 py-2 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors"
+            className="hidden md:inline-block px-5 py-2.5 bg-navy-950 text-green-500 font-bold rounded-full hover:bg-paint-violet hover:text-white transition-colors"
           >
             {t('nav.estimate')}
           </Link>
@@ -74,26 +74,29 @@ export default function Navigation() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white"
+            className="md:hidden text-navy-950"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
+      {/* Paint stripe */}
+      <div className="h-1.5 bg-paint" />
+
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-navy-900 border-t border-blue-200/20">
+        <div className="md:hidden bg-white border-t border-blue-200">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={getLocalizedPath(link.path)}
                 onClick={() => setIsOpen(false)}
-                className={`block text-sm font-medium transition-colors ${
+                className={`block text-sm font-bold uppercase tracking-wide transition-colors ${
                   isActive(link.path)
-                    ? 'text-green-500'
-                    : 'text-white hover:text-green-500'
+                    ? 'text-paint-violet'
+                    : 'text-navy-950 hover:text-paint-violet'
                 }`}
               >
                 {link.label}
@@ -102,7 +105,7 @@ export default function Navigation() {
             <Link
               to={getLocalizedPath('/estimate')}
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center px-4 py-2 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors"
+              className="block w-full text-center px-4 py-2.5 bg-navy-950 text-green-500 font-bold rounded-full hover:bg-paint-violet hover:text-white transition-colors"
             >
               {t('nav.estimate')}
             </Link>

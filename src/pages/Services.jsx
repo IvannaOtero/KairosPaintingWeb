@@ -71,7 +71,7 @@ export default function Services() {
   ];
 
   return (
-    <main className="pt-20">
+    <main className="pt-24">
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">

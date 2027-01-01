@@ -107,7 +107,7 @@ export default function Estimate() {
   };
 
   return (
-    <main className="pt-20 pb-16">
+    <main className="pt-24 pb-16">
       <div className="max-w-2xl mx-auto px-4 py-16">
         <ScrollReveal>
           <h1 className="text-4xl font-bold text-navy-950 mb-2">

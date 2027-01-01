@@ -38,13 +38,15 @@ export default function Home() {
   ];
 
   return (
-    <main className="pt-20">
+    <main className="pt-24">
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-20 md:py-32 relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-paint-coral/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 left-1/3 w-[32rem] h-[32rem] rounded-full bg-paint-sky/30 blur-3xl" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
             <BrushReveal duration={0.8}>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-[1.05]">
                 {t('hero.headline')}
               </h1>
             </BrushReveal>

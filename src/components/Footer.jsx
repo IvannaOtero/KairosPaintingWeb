@@ -5,7 +5,7 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-navy-950 text-white py-12 border-t border-blue-200/20">
+    <footer className="bg-navy-950 text-white py-12 border-t-4 border-green-500">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Contact Info */}
