@@ -9,7 +9,9 @@ const LIGHT_BLUE = [234, 244, 255];
 const NAVY = [7, 22, 41];
 const WHITE = [255, 255, 255];
 const LIME = [163, 255, 71];
-const FADE_DISTANCE = 250;
+// Stays light blue until FADE_START, then fades gradually until FADE_END.
+const FADE_START = 150;
+const FADE_END = 900;
 
 const mixColor = (from, to, t) =>
   `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * t)).join(',')})`;
@@ -22,7 +24,8 @@ export default function Navigation() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrollProgress(Math.min(window.scrollY / FADE_DISTANCE, 1));
+      const progress = (window.scrollY - FADE_START) / (FADE_END - FADE_START);
+      setScrollProgress(Math.min(Math.max(progress, 0), 1));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
