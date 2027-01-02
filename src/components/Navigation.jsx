@@ -33,7 +33,7 @@ export default function Navigation() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-blue-100 text-navy-950 border-b border-blue-200 shadow-lg"
+      className="fixed top-0 left-0 right-0 z-50 bg-blue-100 text-navy-950 shadow-lg"
     >
       <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between">
         <Link to={getLocalizedPath('/')} className="flex items-center gap-2">

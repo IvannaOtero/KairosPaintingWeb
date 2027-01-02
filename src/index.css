@@ -59,9 +59,9 @@ section.bg-navy-900 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *) {
 }
 section.bg-navy-950 .text-green-500:not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 .text-green-500:not(.bg-navy-800, .bg-navy-800 *) {
-  color: color-mix(in srgb, #2e6b0f var(--text-navy), #a3ff47);
+  color: color-mix(in srgb, #4f6b3d var(--text-navy), #8fae7a);
 }
 section.bg-navy-950 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *),
 section.bg-navy-900 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *) {
-  border-color: color-mix(in srgb, #2e6b0f var(--text-navy), #a3ff47);
+  border-color: color-mix(in srgb, #4f6b3d var(--text-navy), #8fae7a);
 }

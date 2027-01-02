@@ -40,7 +40,8 @@ export default function Home() {
   return (
     <main className="pt-24">
       {/* Hero Section */}
-      <section className="bg-navy-950 text-white py-20 md:py-32 relative overflow-hidden">
+      {/* --fade: 1 keeps the hero dark navy instead of following the page scroll fade */}
+      <section className="bg-navy-950 text-white py-20 md:py-32 relative overflow-hidden" style={{ '--fade': 1 }}>
         <div className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-green-500/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 w-[32rem] h-[32rem] rounded-full bg-blue-200/20 blur-3xl" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">

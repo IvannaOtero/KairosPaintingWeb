@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
@@ -12,6 +12,13 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 
 function AppContent() {
+  const { pathname } = useLocation();
+
+  // Start each page at the top; otherwise navigating from the bottom of a page keeps the old scroll position.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
   // Sets --fade from 0 (top of page) to 1 (bottom); index.css uses it to fade sections.
   useEffect(() => {
     const onScroll = () => {
