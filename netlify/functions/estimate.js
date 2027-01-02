@@ -27,6 +27,20 @@ const RATE_LIMIT_WINDOW_MS = 60_000;
 const DEFAULT_RECIPIENT = '+12535718426';
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MICROSOFT_TRANSLATE_URL = 'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=es';
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// Today's date (YYYY-MM-DD) in Pacific time, the business's time zone.
+const todayInPacific = () =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+// Rejects impossible dates such as 2027-02-31 by checking the date survives a round trip.
+const isRealDate = (value) =>
+  DATE_PATTERN.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -78,6 +92,10 @@ function validate(data) {
   if (!projectType) fail('ProjectType', 'Project type is required');
   else if (!ALLOWED_PROJECT_TYPES.includes(projectType.toLowerCase()))
     fail('ProjectType', 'Invalid project type selected');
+
+  const preferredDate = str(data.preferredDate);
+  if (preferredDate && (!isRealDate(preferredDate) || preferredDate < todayInPacific()))
+    fail('PreferredDate', 'Preferred date must be today or later');
 
   return errors;
 }
@@ -183,6 +201,9 @@ async function buildEstimateMessage(data) {
   const serviceDisplay = isOtherService ? customService : SERVICE_NAMES_ES[serviceKey] ?? data.service;
   const locationDisplay = isOtherLocation ? `Otra - ${translatedLocation}` : data.location;
   const projectType = data.projectType.toLowerCase() === 'residential' ? 'Residencial' : 'Comercial';
+  const preferredDate = data.preferredDate
+    ? data.preferredDate.split('-').reverse().join('/')
+    : null;
   const timestamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
   const translationStatus = ok
     ? 'Sí'
@@ -196,6 +217,7 @@ async function buildEstimateMessage(data) {
     `Teléfono: ${data.phone}`,
     `Ubicación: ${locationDisplay}`,
     `Tipo de proyecto: ${projectType}`,
+    preferredDate ? `Fecha preferida de inicio: ${preferredDate}` : null,
     notes ? `Notas: ${translatedNotes}` : null,
     `Fecha: ${timestamp} UTC`,
     `Traducido al español: ${translationStatus}`,

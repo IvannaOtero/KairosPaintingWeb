@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion } from 'framer-motion';
 import TurnstileWidget from '../components/TurnstileWidget';
-import { estimateAPI, validateEstimateForm } from '../services/estimateAPI';
+import { estimateAPI, validateEstimateForm, getTodayInPacific } from '../services/estimateAPI';
 import { API_ERRORS, SUCCESS_MESSAGES } from '../config/api';
 import { ScrollReveal } from '../components/Animations';
 
@@ -59,6 +59,7 @@ export default function Estimate() {
       location: formElement.location.value,
       customLocation: formElement.customLocation?.value || '',
       projectType: formElement.projectType.value,
+      preferredDate: formElement.preferredDate?.value || '',
       website: formElement.website?.value || '', // honeypot
       additionalNotes: formElement.additionalNotes?.value || '',
       captchaToken: captchaToken,
@@ -310,6 +311,23 @@ export default function Estimate() {
               </label>
             </div>
             {formErrors.projectType && <p className="text-red-600 text-sm mt-1">{formErrors.projectType}</p>}
+          </div>
+
+          {/* Preferred Start Date */}
+          <div>
+            <label htmlFor="preferredDate" className="block text-sm font-semibold text-white mb-2">
+              {i18n.language === 'es' ? 'Fecha Preferida de Inicio (Opcional)' : 'Preferred Start Date (Optional)'}
+            </label>
+            <input
+              type="date"
+              id="preferredDate"
+              name="preferredDate"
+              min={getTodayInPacific()}
+              className={`w-full px-4 py-2 bg-navy-950 text-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 [color-scheme:dark] ${
+                formErrors.preferredDate ? 'border-red-500' : 'border-blue-200/30'
+              }`}
+            />
+            {formErrors.preferredDate && <p className="text-red-600 text-sm mt-1">{formErrors.preferredDate}</p>}
           </div>
 
           {/* Additional Notes */}

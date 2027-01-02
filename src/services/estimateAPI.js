@@ -70,6 +70,16 @@ function validateLocation(location) {
   return location.trim().length >= FORM_VALIDATION.LOCATION_MIN_LENGTH;
 }
 
+// Today's date (YYYY-MM-DD) in Pacific time, the business's time zone.
+export function getTodayInPacific() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
 // Validate entire estimate form
 export function validateEstimateForm(formData) {
   const errors = {};
@@ -119,6 +129,11 @@ export function validateEstimateForm(formData) {
   // Type validation
   if (!formData.projectType) {
     errors.projectType = 'Please select residential or commercial';
+  }
+
+  // Preferred date is optional, but if given it must be today or later
+  if (formData.preferredDate && (!/^\d{4}-\d{2}-\d{2}$/.test(formData.preferredDate) || formData.preferredDate < getTodayInPacific())) {
+    errors.preferredDate = 'Please choose today or a future date';
   }
 
   // Honeypot validation
@@ -171,6 +186,7 @@ class EstimateAPIService {
         location: formData.location.trim(),
         customLocation: formData.customLocation?.trim() || null,
         projectType: formData.projectType,
+        preferredDate: formData.preferredDate || null,
         captchaToken: formData.captchaToken || null,
         additionalNotes: formData.additionalNotes?.trim() || null,
       };
