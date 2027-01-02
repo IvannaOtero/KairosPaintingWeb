@@ -83,7 +83,6 @@ export default function Navigation() {
       </div>
 
       {/* Accent stripe */}
-      <div className="h-1.5 bg-green-500" />
 
       {/* Mobile Menu */}
       {isOpen && (

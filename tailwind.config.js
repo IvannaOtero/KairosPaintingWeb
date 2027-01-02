@@ -21,9 +21,9 @@ export default {
           50: '#F6FAFF',
         },
         green: {
-          400: '#A9C49A',
-          500: '#8FAE7A',
-          600: '#6E8F5A',
+          400: '#C2E8A4',
+          500: '#A6D98A',
+          600: '#7FBA5C',
         },
       },
       fontFamily: {
