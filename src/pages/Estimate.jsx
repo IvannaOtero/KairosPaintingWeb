@@ -60,7 +60,6 @@ export default function Estimate() {
       customLocation: formElement.customLocation?.value || '',
       projectType: formElement.projectType.value,
       website: formElement.website?.value || '', // honeypot
-      preferredContact: formElement.preferredContact?.value || 'phone',
       additionalNotes: formElement.additionalNotes?.value || '',
       captchaToken: captchaToken,
     };
@@ -313,26 +312,6 @@ export default function Estimate() {
             {formErrors.projectType && <p className="text-red-600 text-sm mt-1">{formErrors.projectType}</p>}
           </div>
 
-          {/* Preferred Contact Method */}
-          <div>
-            <label htmlFor="preferredContact" className="block text-sm font-semibold text-white mb-2">
-              {i18n.language === 'es' ? 'Método de Contacto Preferido' : 'Preferred Contact Method'}
-            </label>
-            <select
-              id="preferredContact"
-              name="preferredContact"
-              className="w-full px-4 py-2 bg-navy-950 text-white border border-blue-200/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
-            >
-              <option value="phone">
-                {i18n.language === 'es' ? 'Teléfono' : 'Phone'}
-              </option>
-              <option value="sms">SMS</option>
-              <option value="both">
-                {i18n.language === 'es' ? 'Ambos' : 'Both'}
-              </option>
-            </select>
-          </div>
-
           {/* Additional Notes */}
           <div>
             <label htmlFor="additionalNotes" className="block text-sm font-semibold text-white mb-2">
@@ -387,26 +366,6 @@ export default function Estimate() {
               : 'We\'ll respond to your request within 24 hours.'}
           </p>
         </motion.form>
-
-        {/* Info Box */}
-        <motion.div
-          initial={!preferReducedMotion ? { opacity: 0, y: 20 } : { opacity: 1 }}
-          whileInView={!preferReducedMotion ? { opacity: 1, y: 0 } : { opacity: 1 }}
-          transition={!preferReducedMotion ? { delay: 0.3, duration: 0.6 } : {}}
-          viewport={{ once: true }}
-          className="mt-8 p-4 bg-navy-800 border-l-4 border-green-500 rounded"
-        >
-          <p className="text-blue-200 text-sm">
-            <strong className="text-white">
-              {i18n.language === 'es'
-                ? 'Protección:'
-                : 'Protection:'}
-            </strong>{' '}
-            {i18n.language === 'es'
-              ? 'Este formulario está protegido contra bots con Cloudflare Turnstile. SMS se enviará a (253) 571-8426.'
-              : 'This form is protected against bots with Cloudflare Turnstile. SMS will be sent to (253) 571-8426.'}
-          </p>
-        </motion.div>
       </div>
     </main>
   );

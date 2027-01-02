@@ -21,7 +21,6 @@ const ALLOWED_LOCATIONS = [
   'University Place',
 ];
 const ALLOWED_PROJECT_TYPES = ['residential', 'commercial'];
-const ALLOWED_CONTACT_METHODS = ['phone', 'sms', 'both'];
 
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -78,10 +77,6 @@ function validate(data) {
   if (!projectType) fail('ProjectType', 'Project type is required');
   else if (!ALLOWED_PROJECT_TYPES.includes(projectType.toLowerCase()))
     fail('ProjectType', 'Invalid project type selected');
-
-  const contact = str(data.preferredContact);
-  if (contact && !ALLOWED_CONTACT_METHODS.includes(contact.toLowerCase()))
-    fail('PreferredContact', 'Invalid contact method selected');
 
   return errors;
 }
@@ -149,7 +144,6 @@ function buildEstimateMessage(data) {
     `Phone: ${data.phone}`,
     `Location: ${data.location === 'Other' ? `Other - ${data.customLocation.trim()}` : data.location}`,
     `Project Type: ${projectType}`,
-    `Preferred Contact: ${data.preferredContact || 'phone'}`,
     data.additionalNotes ? `Notes: ${data.additionalNotes}` : null,
     `Timestamp: ${timestamp} UTC`,
   ];

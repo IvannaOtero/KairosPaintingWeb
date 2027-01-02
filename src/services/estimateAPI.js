@@ -172,7 +172,6 @@ class EstimateAPIService {
         customLocation: formData.customLocation?.trim() || null,
         projectType: formData.projectType,
         captchaToken: formData.captchaToken || null,
-        preferredContact: formData.preferredContact || 'phone',
         additionalNotes: formData.additionalNotes?.trim() || null,
       };
 
