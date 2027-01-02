@@ -29,7 +29,7 @@ export default function About() {
   ];
 
   return (
-    <main className="pt-20">
+    <main className="pt-24">
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -49,15 +49,15 @@ export default function About() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-navy-950 mb-6">
+              <h2 className="text-3xl font-bold text-white mb-6">
                 {i18n.language === 'es' ? 'La Historia de Hicidrio' : "Hicidrio's Story"}
               </h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+              <p className="text-lg text-blue-200 mb-6 leading-relaxed">
                 {i18n.language === 'es'
                   ? 'Hicidrio Guzman siempre soñó con tener su propio negocio. Después de recibir una palabra profética de aliento de un pastor en California hace dos años, las personas correctas llegaron a su vida en el momento perfecto. Juntos, fundaron Kairos Painting.'
                   : "Hicidrio Guzman always dreamed of owning his own business. After receiving a prophetic word of encouragement from a pastor in California two years ago, the right people came into his life at just the right time. Together, they founded Kairos Painting."}
               </p>
-              <p className="text-lg text-gray-700 leading-relaxed">
+              <p className="text-lg text-blue-200 leading-relaxed">
                 {i18n.language === 'es'
                   ? 'Con 20 años de experiencia en el oficio, Hicidrio trae un enfoque orientado a los detalles a cada proyecto. Desde la preparación de la superficie hasta el acabado limpio final, cada paso se ejecuta con precisión y cuidado.'
                   : 'With 20 years of trade experience, Hicidrio brings a detail-oriented approach to every project. From surface preparation to the clean final finish, every step is executed with precision and care.'}
@@ -65,7 +65,7 @@ export default function About() {
             </div>
 
             {/* Placeholder for owner portrait */}
-            <div className="bg-blue-100 rounded-lg h-80 flex items-center justify-center border-2 border-dashed border-blue-200">
+            <div className="bg-navy-800 border border-blue-200/20 rounded-lg h-80 flex items-center justify-center border-dashed border-2 border-blue-200/40">
               <p className="text-blue-200 text-center">
                 {i18n.language === 'es' ? 'Retrato del propietario' : 'Owner portrait placeholder'}
               </p>
@@ -75,13 +75,13 @@ export default function About() {
       </section>
 
       {/* Values Section */}
-      <section className="bg-blue-100 py-16 md:py-24">
+      <section className="bg-navy-900 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               {i18n.language === 'es' ? 'Nuestros Valores' : 'Our Values'}
             </h2>
-            <p className="text-lg text-gray-700">
+            <p className="text-lg text-blue-200">
               {i18n.language === 'es'
                 ? 'Lo que nos guía en cada proyecto'
                 : 'What guides us on every project'}
@@ -94,15 +94,15 @@ export default function About() {
               return (
                 <div
                   key={i}
-                  className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow"
+                  className="bg-navy-800 border border-blue-200/20 rounded-lg p-8 hover:border-green-500 hover:shadow-lg transition-all"
                 >
                   <div className="bg-green-500 w-14 h-14 rounded-lg flex items-center justify-center mb-4 mx-auto">
                     <IconComponent size={28} className="text-navy-950" />
                   </div>
-                  <h3 className="text-xl font-semibold text-navy-950 mb-3 text-center">
+                  <h3 className="text-xl font-semibold text-white mb-3 text-center">
                     {value.title}
                   </h3>
-                  <p className="text-gray-700 text-center">
+                  <p className="text-blue-200 text-center">
                     {value.description}
                   </p>
                 </div>
@@ -113,9 +113,9 @@ export default function About() {
       </section>
 
       {/* Business Info Section */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="bg-navy-950 text-white rounded-lg p-12">
+      <section className="bg-navy-950 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="bg-navy-900 text-white rounded-lg p-12">
             <h2 className="text-3xl font-bold mb-8 text-center">
               {i18n.language === 'es' ? 'Información de la Empresa' : 'Company Information'}
             </h2>

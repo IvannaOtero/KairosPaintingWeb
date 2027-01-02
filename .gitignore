@@ -26,3 +26,6 @@ dist-ssr
 # .NET build output
 bin/
 obj/
+
+# Netlify CLI local state
+.netlify
