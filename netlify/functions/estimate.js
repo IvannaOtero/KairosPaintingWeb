@@ -64,7 +64,7 @@ function validate(data) {
   if (!name) fail('Name', 'Name is required');
   else if (name.length < 2 || name.length > 100)
     fail('Name', 'Name must be between 2 and 100 characters');
-  else if (!/^[a-zA-Z\s\-']+$/.test(name)) fail('Name', 'Name contains invalid characters');
+  else if (!/^[\p{L}\s\-']+$/u.test(name)) fail('Name', 'Name contains invalid characters');
 
   const service = str(data.service);
   if (!service) fail('Service', 'Service is required');
