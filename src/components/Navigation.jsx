@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X } from 'lucide-react';
+import { Globe, Menu, X } from 'lucide-react';
 import logo from '../assets/KairosPaintingLogo.png';
 
 export default function Navigation() {
@@ -61,9 +61,11 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleLanguage}
-            className="text-sm font-bold hover:opacity-70"
+            aria-label={i18n.language === 'en' ? 'Cambiar a español' : 'Switch to English'}
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 border-navy-950 text-navy-950 text-sm font-bold hover:bg-navy-950 hover:text-blue-100 transition-colors"
           >
-            {i18n.language === 'en' ? 'ES' : 'EN'}
+            <Globe size={18} />
+            {i18n.language === 'en' ? 'Español' : 'English'}
           </button>
           <Link
             to={getLocalizedPath('/estimate')}

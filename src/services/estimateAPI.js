@@ -61,7 +61,7 @@ function validateName(name) {
   return (
     trimmed.length >= FORM_VALIDATION.NAME_MIN_LENGTH &&
     trimmed.length <= FORM_VALIDATION.NAME_MAX_LENGTH &&
-    /^[a-zA-Z\s'-]+$/.test(trimmed)
+    /^[\p{L}\s'-]+$/u.test(trimmed)
   );
 }
 
