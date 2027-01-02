@@ -14,7 +14,7 @@ export default function Contact() {
     : ['Tacoma', 'Spanaway', 'Puyallup', 'Graham', 'Renton', 'Auburn', 'University Place', 'Lakewood', 'Gig Harbor', 'Olympia', 'Centralia', 'Roy', 'Yelm'];
 
   return (
-    <main className="pt-20">
+    <main className="pt-24">
       {/* Hero Section */}
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -36,7 +36,7 @@ export default function Contact() {
             {/* Contact Information Cards */}
             <div className="space-y-8">
               <div>
-                <h2 className="text-3xl font-bold text-navy-950 mb-8">
+                <h2 className="text-3xl font-bold text-white mb-8">
                   {i18n.language === 'es' ? 'Información de Contacto' : 'Contact Information'}
                 </h2>
               </div>
@@ -47,16 +47,16 @@ export default function Contact() {
                   <Phone size={24} className="text-navy-950" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-950 mb-1">
+                  <h3 className="font-semibold text-white mb-1">
                     {i18n.language === 'es' ? 'Teléfono' : 'Phone'}
                   </h3>
                   <a
                     href="tel:+12535718426"
-                    className="text-green-500 hover:text-green-600 font-medium text-lg"
+                    className="text-white font-medium text-lg underline decoration-green-500 decoration-2 underline-offset-4 hover:decoration-white transition-colors"
                   >
                     (253) 571-8426
                   </a>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="text-sm text-blue-200 mt-1">
                     {i18n.language === 'es'
                       ? 'SMS y llamadas aceptadas'
                       : 'SMS and calls accepted'}
@@ -70,14 +70,12 @@ export default function Contact() {
                   <Clock size={24} className="text-navy-950" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-950 mb-1">
+                  <h3 className="font-semibold text-white mb-1">
                     {i18n.language === 'es' ? 'Horarios' : 'Hours'}
                   </h3>
-                  <p className="text-gray-700 font-medium">7:00 AM – 4:00 PM</p>
-                  <p className="text-sm text-gray-600 mt-1">
-                    {i18n.language === 'es'
-                      ? 'TODO: Confirmar días de operación'
-                      : 'TODO: Confirm operating days'}
+                  <p className="text-blue-200 font-medium">7:00 AM – 4:00 PM</p>
+                  <p className="text-sm text-blue-200/70 mt-1">
+                    {i18n.language === 'es' ? 'Abierto todos los días' : 'Open every day'}
                   </p>
                 </div>
               </div>
@@ -88,10 +86,10 @@ export default function Contact() {
                   <MapPin size={24} className="text-navy-950" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-navy-950 mb-1">
+                  <h3 className="font-semibold text-white mb-1">
                     {i18n.language === 'es' ? 'Base de Operaciones' : 'Based In'}
                   </h3>
-                  <p className="text-gray-700">
+                  <p className="text-blue-200">
                     {i18n.language === 'es' ? 'Tacoma' : 'Tacoma'},
                     <br />
                     {i18n.language === 'es' ? 'Washington' : 'Washington'}
@@ -113,7 +111,7 @@ export default function Contact() {
             </div>
 
             {/* Map Placeholder */}
-            <div className="bg-blue-100 rounded-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200">
+            <div className="bg-navy-800 rounded-lg h-96 flex items-center justify-center border-2 border-dashed border-blue-200/40">
               <p className="text-blue-200 text-center">
                 {i18n.language === 'es'
                   ? 'Mapa de ubicación (próximamente)'
@@ -125,9 +123,9 @@ export default function Contact() {
       </section>
 
       {/* Service Areas Section */}
-      <section className="bg-blue-100 py-16 md:py-24">
+      <section className="bg-navy-900 py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-950 mb-12 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
             {i18n.language === 'es' ? 'Áreas de Servicio' : 'Service Areas'}
           </h2>
 
@@ -135,14 +133,14 @@ export default function Contact() {
             {serviceAreas.map((area, i) => (
               <div
                 key={i}
-                className="bg-white rounded-lg p-4 text-center shadow-sm hover:shadow-md transition-shadow"
+                className="bg-navy-800 border border-blue-200/20 rounded-lg p-4 text-center hover:border-green-500 transition-colors"
               >
-                <p className="font-medium text-navy-950">{area}</p>
+                <p className="font-medium text-white">{area}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-center text-gray-700 mt-8">
+          <p className="text-center text-blue-200 mt-8">
             {i18n.language === 'es'
               ? 'Y otras comunidades cercanas en el área de Puget Sound'
               : 'And other nearby communities in the Puget Sound area'}
@@ -153,20 +151,20 @@ export default function Contact() {
       {/* Quick Contact Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="bg-navy-950 text-white rounded-lg p-12 text-center">
+          <div className="bg-green-500 text-navy-950 rounded-lg p-12 text-center">
             <h2 className="text-3xl font-bold mb-6">
               {i18n.language === 'es'
                 ? '¿Listo para comenzar?'
                 : 'Ready to get started?'}
             </h2>
-            <p className="text-lg text-blue-200 mb-8">
+            <p className="text-lg text-navy-900 mb-8">
               {i18n.language === 'es'
                 ? 'Llámanos hoy para una cotización gratuita. Sin compromiso.'
                 : 'Call us today for a free estimate. No obligation.'}
             </p>
             <a
               href="tel:+12535718426"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-green-500 text-navy-950 font-semibold rounded hover:bg-green-400 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-navy-950 text-green-500 font-semibold rounded hover:bg-navy-800 transition-colors"
             >
               <Phone size={20} />
               {i18n.language === 'es' ? 'Llamar Ahora' : 'Call Now'}

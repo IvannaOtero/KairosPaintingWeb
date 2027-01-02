@@ -4,7 +4,7 @@ export default function Privacy() {
   const { i18n } = useTranslation();
 
   return (
-    <main className="pt-20">
+    <main className="pt-24">
       <section className="bg-navy-950 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
@@ -14,14 +14,14 @@ export default function Privacy() {
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 prose prose-headings:text-navy-950 max-w-none">
-          <div className="bg-blue-100 rounded-lg p-8 mb-12">
-            <p className="text-navy-950 font-semibold mb-2">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="bg-navy-800 border border-blue-200/20 rounded-lg p-8 mb-12">
+            <p className="text-white font-semibold mb-2">
               {i18n.language === 'es'
                 ? '📋 Aviso Importante:'
                 : '📋 Important Notice:'}
             </p>
-            <p className="text-gray-700">
+            <p className="text-blue-200">
               {i18n.language === 'es'
                 ? 'Esta es una política de privacidad en desarrollo. Será completada y revisada legalmente antes del lanzamiento. Esta página describe cómo recopilamos y procesamos la información de los visitantes.'
                 : 'This is a Privacy Policy in development. It will be completed and legally reviewed before launch. This page describes how we collect and process visitor information.'}
@@ -29,10 +29,10 @@ export default function Privacy() {
           </div>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '1. Información que Recopilamos' : '1. Information We Collect'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'A través de nuestro formulario de cotización gratuita, recopilamos la siguiente información:'
@@ -49,10 +49,10 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '2. Cómo Usamos Su Información' : '2. How We Use Your Information'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'La información que proporciona se utiliza para:'
@@ -67,10 +67,10 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '3. Notificaciones por SMS' : '3. SMS Notifications'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'Las solicitudes de cotización se envían como mensajes SMS al propietario en el número (253) 571-8426. Estos mensajes contienen la información del proyecto que proporciona.'
@@ -80,10 +80,10 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '4. Protección de Datos' : '4. Data Protection'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'Utilizamos medidas de seguridad estándar de la industria, incluyendo:'
@@ -99,10 +99,10 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '5. Retención y Eliminación de Datos' : '5. Data Retention and Deletion'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'TODO: Establecer política de retención de datos con el propietario. Los datos se conservan según sea necesario para procesar su solicitud de cotización y cumplir con los requisitos legales.'
@@ -112,10 +112,10 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '6. Sus Derechos' : '6. Your Rights'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'Usted tiene derecho a:'
@@ -130,21 +130,21 @@ export default function Privacy() {
           </section>
 
           <section className="mb-12">
-            <h2 className="text-3xl font-bold text-navy-950 mb-6">
+            <h2 className="text-3xl font-bold text-white mb-6">
               {i18n.language === 'es' ? '7. Contacto' : '7. Contact Us'}
             </h2>
-            <div className="text-gray-700 space-y-4">
+            <div className="text-blue-200 space-y-4">
               <p>
                 {i18n.language === 'es'
                   ? 'Para preguntas sobre esta política de privacidad, contáctenos:'
                   : 'For questions about this Privacy Policy, contact us:'}
               </p>
-              <div className="bg-blue-100 rounded p-4 my-4">
-                <p className="font-semibold text-navy-950 mb-2">Kairos Painting</p>
-                <p className="text-gray-700">
+              <div className="bg-navy-800 border border-blue-200/20 rounded p-4 my-4">
+                <p className="font-semibold text-white mb-2">Kairos Painting</p>
+                <p className="text-blue-200">
                   {i18n.language === 'es' ? 'Teléfono:' : 'Phone:'} (253) 571-8426
                 </p>
-                <p className="text-gray-700 text-sm mt-2">
+                <p className="text-blue-200/70 text-sm mt-2">
                   {i18n.language === 'es'
                     ? 'TODO: Agregar correo electrónico comercial'
                     : 'TODO: Add business email'}
@@ -153,9 +153,9 @@ export default function Privacy() {
             </div>
           </section>
 
-          <section className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
-            <p className="text-yellow-800">
-              <strong>
+          <section className="bg-navy-800 border-l-4 border-green-500 p-6 rounded">
+            <p className="text-blue-200">
+              <strong className="text-white">
                 {i18n.language === 'es'
                   ? 'Aviso Legal:'
                   : 'Legal Notice:'}

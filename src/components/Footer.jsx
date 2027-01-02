@@ -5,7 +5,7 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-navy-950 text-white py-12 border-t border-blue-200/20">
+    <footer className="bg-navy-950 text-white py-12 border-t-4 border-green-500">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Contact Info */}
@@ -23,10 +23,7 @@ export default function Footer() {
           {/* Hours */}
           <div>
             <h3 className="font-semibold text-lg mb-4">{t('footer.hours')}</h3>
-            <p className="text-blue-200">7:00 AM – 4:00 PM</p>
-            <p className="text-blue-200 text-sm mt-2">
-              TODO: Confirm operating days with owner
-            </p>
+            <p className="text-blue-200 font-medium">Every day, 7:00 AM – 4:00 PM</p>
           </div>
 
           {/* Service Areas */}

@@ -1,25 +1,67 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    background-color: #071629;
+    color: #ffffff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Bricolage Grotesque', Inter, sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* Page sections fade from light blue (top) to navy (bottom) as the user scrolls.
+   --fade is set in App.jsx. Cards and other inner elements keep their own colors. */
+section.bg-navy-950,
+section.bg-navy-900 {
+  /* Light blue -> medium blue (at the midpoint) -> navy. Going straight from light to navy
+     would pass through a muddy gray. */
+  --section-mid: color-mix(in srgb, #eaf4ff clamp(0%, (0.5 - var(--fade, 0)) * 200%, 100%), #1c4470);
+  background-color: color-mix(in srgb, #071629 clamp(0%, (var(--fade, 0) - 0.5) * 200%, 100%), var(--section-mid));
+  /* Share of navy text vs. light text. Switches early enough to keep navy text readable. */
+  --text-navy: clamp(0%, (0.35 - var(--fade, 0)) * 10000%, 100%);
+  color: color-mix(in srgb, #071629 var(--text-navy), #ffffff);
+}
+
+/* Fixed light-on-dark accent colors used outside cards would be unreadable on the light top
+   of a section, so they switch to dark tones on the same point as the body text. */
+section.bg-navy-950 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-blue-200:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #071629 var(--text-navy), #a9c8e8);
+}
+section.bg-navy-950 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-blue-100:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #071629 var(--text-navy), #eaf4ff);
+}
+section.bg-navy-950 .text-green-500:not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 .text-green-500:not(.bg-navy-800, .bg-navy-800 *) {
+  color: color-mix(in srgb, #3f7a2a var(--text-navy), #a6d98a);
+}
+section.bg-navy-950 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *),
+section.bg-navy-900 :is(.border-green-500):not(.bg-navy-800, .bg-navy-800 *) {
+  border-color: color-mix(in srgb, #3f7a2a var(--text-navy), #a6d98a);
 }

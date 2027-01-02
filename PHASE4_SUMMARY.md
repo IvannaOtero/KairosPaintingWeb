@@ -1,5 +1,7 @@
 # Phase 4: Backend API Integration with Turnstile Bot Protection
 
+> **Superseded:** The ASP.NET Core backend described below was replaced by the Netlify Function at `netlify/functions/estimate.js`. The frontend sections still apply. Environment variables are listed in `.env.example`.
+
 ## ✅ Completed Tasks
 
 ### 1. **TurnstileWidget Component** (`src/components/TurnstileWidget.jsx`)

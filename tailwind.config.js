@@ -6,21 +6,29 @@ export default {
   ],
   theme: {
     extend: {
+      // Brand palette: navy, light blue, and lime green, plus shade variations.
       colors: {
         navy: {
           950: '#071629',
           900: '#0B2038',
+          800: '#12304F',
+          700: '#1C4470',
         },
         blue: {
+          300: '#CFE2F5',
           200: '#A9C8E8',
           100: '#EAF4FF',
+          50: '#F6FAFF',
         },
         green: {
-          500: '#A3FF47',
+          400: '#C2E8A4',
+          500: '#A6D98A',
+          600: '#7FBA5C',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-in-out',

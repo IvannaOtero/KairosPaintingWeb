@@ -1,8 +1,8 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -10,9 +10,31 @@ import Projects from './pages/Projects';
 import Estimate from './pages/Estimate';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
-import './App.css';
 
 function AppContent() {
+  const { pathname } = useLocation();
+
+  // Start each page at the top; otherwise navigating from the bottom of a page keeps the old scroll position.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  // Sets --fade from 0 (top of page) to 1 (bottom); index.css uses it to fade sections.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const fade = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      document.documentElement.style.setProperty('--fade', fade.toFixed(3));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navigation />
@@ -41,7 +63,6 @@ function AppContent() {
         </Routes>
       </div>
       <Footer />
-      <CustomCursor />
     </div>
   );
 }
