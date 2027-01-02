@@ -2,15 +2,15 @@ import { getStore } from '@netlify/blobs';
 
 export const config = { path: '/api/estimate' };
 
-const SERVICE_NAMES = {
-  interior: 'Interior Painting',
-  exterior: 'Exterior Painting',
-  residential: 'Residential Painting',
-  commercial: 'Commercial Painting',
-  'surface-prep': 'Surface Preparation',
+const SERVICE_NAMES_ES = {
+  interior: 'Pintura interior',
+  exterior: 'Pintura exterior',
+  residential: 'Pintura residencial',
+  commercial: 'Pintura comercial',
+  'surface-prep': 'Preparación de superficies',
   drywall: 'Drywall',
 };
-const ALLOWED_SERVICES = [...Object.keys(SERVICE_NAMES), 'other'];
+const ALLOWED_SERVICES = [...Object.keys(SERVICE_NAMES_ES), 'other'];
 const ALLOWED_LOCATIONS = [
   'Spanaway',
   'Puyallup',
@@ -26,6 +26,7 @@ const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const DEFAULT_RECIPIENT = '+12535718426';
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const MICROSOFT_TRANSLATE_URL = 'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=es';
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -127,25 +128,77 @@ async function verifyCaptcha(token) {
   }
 }
 
-function buildEstimateMessage(data) {
+// Translates only the free-text answers. Returns the original text and ok=false when the
+// key is missing or the request fails, so the SMS still goes out in English with a note.
+async function translateToSpanish(texts) {
+  const indexes = texts.flatMap((text, index) => (text ? [index] : []));
+  if (indexes.length === 0) return { ok: true, values: texts };
+
+  const key = process.env.MICROSOFT_TRANSLATOR_KEY;
+  if (!key) {
+    console.warn('MICROSOFT_TRANSLATOR_KEY not configured. Sending untranslated text.');
+    return { ok: false, values: texts };
+  }
+
+  try {
+    const headers = { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/json' };
+    const region = process.env.MICROSOFT_TRANSLATOR_REGION;
+    if (region) headers['Ocp-Apim-Subscription-Region'] = region;
+
+    const response = await fetch(MICROSOFT_TRANSLATE_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(indexes.map((index) => ({ Text: texts[index] }))),
+    });
+    if (!response.ok) {
+      throw new Error(`Microsoft Translator responded with status ${response.status}`);
+    }
+
+    const result = await response.json();
+    const values = [...texts];
+    indexes.forEach((textIndex, i) => {
+      values[textIndex] = result[i].translations[0].text;
+    });
+    return { ok: true, values };
+  } catch (error) {
+    console.error('Error translating estimate request', error);
+    return { ok: false, values: texts };
+  }
+}
+
+async function buildEstimateMessage(data) {
   const serviceKey = data.service.toLowerCase();
-  const serviceDisplay =
-    serviceKey === 'other'
-      ? data.customService || 'Custom Service'
-      : SERVICE_NAMES[serviceKey] ?? data.service;
-  const projectType = data.projectType.toLowerCase() === 'residential' ? 'Residential' : 'Commercial';
+  const isOtherService = serviceKey === 'other';
+  const isOtherLocation = data.location === 'Other';
+  const customLocation = isOtherLocation ? data.customLocation.trim() : '';
+  const notes = data.additionalNotes?.trim() ?? '';
+
+  const { ok, values } = await translateToSpanish([
+    isOtherService ? data.customService.trim() : '',
+    customLocation,
+    notes,
+  ]);
+  const [customService, translatedLocation, translatedNotes] = values;
+
+  const serviceDisplay = isOtherService ? customService : SERVICE_NAMES_ES[serviceKey] ?? data.service;
+  const locationDisplay = isOtherLocation ? `Otra - ${translatedLocation}` : data.location;
+  const projectType = data.projectType.toLowerCase() === 'residential' ? 'Residencial' : 'Comercial';
   const timestamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  const translationStatus = ok
+    ? 'Sí'
+    : 'No (traducción no disponible, texto original en inglés)';
 
   const lines = [
-    'New Estimate Request:',
-    `Name: ${data.name}`,
-    data.companyName ? `Company: ${data.companyName}` : null,
-    `Service: ${serviceDisplay}`,
-    `Phone: ${data.phone}`,
-    `Location: ${data.location === 'Other' ? `Other - ${data.customLocation.trim()}` : data.location}`,
-    `Project Type: ${projectType}`,
-    data.additionalNotes ? `Notes: ${data.additionalNotes}` : null,
-    `Timestamp: ${timestamp} UTC`,
+    'Nueva solicitud de cotización:',
+    `Nombre: ${data.name}`,
+    data.companyName ? `Empresa: ${data.companyName}` : null,
+    `Servicio: ${serviceDisplay}`,
+    `Teléfono: ${data.phone}`,
+    `Ubicación: ${locationDisplay}`,
+    `Tipo de proyecto: ${projectType}`,
+    notes ? `Notas: ${translatedNotes}` : null,
+    `Fecha: ${timestamp} UTC`,
+    `Traducido al español: ${translationStatus}`,
   ];
   return lines.filter((line) => line !== null).join('\n');
 }
@@ -170,7 +223,7 @@ async function sendEstimateSms(data) {
       Authorization: `Basic ${btoa(`${sid}:${token}`)}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
-    body: new URLSearchParams({ To: to, From: from, Body: buildEstimateMessage(data) }),
+    body: new URLSearchParams({ To: to, From: from, Body: await buildEstimateMessage(data) }),
   });
 
   if (!response.ok) {
