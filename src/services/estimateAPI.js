@@ -108,6 +108,10 @@ export function validateEstimateForm(formData) {
   // Location validation
   if (!formData.location) {
     errors.location = 'Project location is required';
+  } else if (formData.location === 'Other') {
+    if (!formData.customLocation || formData.customLocation.trim().length < 2) {
+      errors.customLocation = 'Please type the project location';
+    }
   } else if (!validateLocation(formData.location)) {
     errors.location = 'Please enter a valid location';
   }
@@ -165,6 +169,7 @@ class EstimateAPIService {
         customService: formData.customService?.trim() || null,
         phone: formData.phone.replace(/\D/g, ''),
         location: formData.location.trim(),
+        customLocation: formData.customLocation?.trim() || null,
         projectType: formData.projectType,
         captchaToken: formData.captchaToken || null,
         preferredContact: formData.preferredContact || 'phone',

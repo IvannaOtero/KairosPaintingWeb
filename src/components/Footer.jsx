@@ -23,10 +23,7 @@ export default function Footer() {
           {/* Hours */}
           <div>
             <h3 className="font-semibold text-lg mb-4">{t('footer.hours')}</h3>
-            <p className="text-blue-200">7:00 AM – 4:00 PM</p>
-            <p className="text-blue-200 text-sm mt-2">
-              TODO: Confirm operating days with owner
-            </p>
+            <p className="text-blue-200 font-medium">Every day, 7:00 AM – 4:00 PM</p>
           </div>
 
           {/* Service Areas */}

@@ -75,9 +75,7 @@ export default function Contact() {
                   </h3>
                   <p className="text-blue-200 font-medium">7:00 AM – 4:00 PM</p>
                   <p className="text-sm text-blue-200/70 mt-1">
-                    {i18n.language === 'es'
-                      ? 'TODO: Confirmar días de operación'
-                      : 'TODO: Confirm operating days'}
+                    {i18n.language === 'es' ? 'Abierto todos los días' : 'Open every day'}
                   </p>
                 </div>
               </div>

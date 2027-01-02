@@ -15,6 +15,7 @@ export default function Estimate() {
   const [submissionStatus, setSubmissionStatus] = useState(null);
   const [captchaToken, setCaptchaToken] = useState(null);
   const [formErrors, setFormErrors] = useState({});
+  const [isOtherLocation, setIsOtherLocation] = useState(false);
 
   const getLocalizedPath = (path) => {
     return i18n.language === 'es' ? `/es${path === '/' ? '' : path}` : path;
@@ -56,6 +57,7 @@ export default function Estimate() {
       customService: formElement.customService?.value || '',
       phone: formElement.phone.value,
       location: formElement.location.value,
+      customLocation: formElement.customLocation?.value || '',
       projectType: formElement.projectType.value,
       website: formElement.website?.value || '', // honeypot
       preferredContact: formElement.preferredContact?.value || 'phone',
@@ -86,6 +88,7 @@ export default function Estimate() {
 
       // Reset form
       formElement.reset();
+      setIsOtherLocation(false);
       setCaptchaToken(null);
 
       // Auto-hide success message after 5 seconds
@@ -245,6 +248,7 @@ export default function Estimate() {
               id="location"
               name="location"
               required
+              onChange={(e) => setIsOtherLocation(e.target.value === 'Other')}
               className={`w-full px-4 py-2 bg-navy-950 text-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 ${
                 formErrors.location ? 'border-red-500' : 'border-blue-200/30'
               }`}
@@ -257,8 +261,23 @@ export default function Estimate() {
                   {location}
                 </option>
               ))}
+              <option value="Other">{i18n.language === 'es' ? 'Otra' : 'Other'}</option>
             </select>
+            {isOtherLocation && (
+              <input
+                id="customLocation"
+                name="customLocation"
+                type="text"
+                required
+                maxLength={100}
+                placeholder={i18n.language === 'es' ? 'Escribe la ubicación' : 'Type the location'}
+                className={`w-full mt-3 px-4 py-2 bg-navy-950 text-white placeholder-blue-200/50 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 ${
+                  formErrors.customLocation ? 'border-red-500' : 'border-blue-200/30'
+                }`}
+              />
+            )}
             {formErrors.location && <p className="text-red-600 text-sm mt-1">{formErrors.location}</p>}
+            {formErrors.customLocation && <p className="text-red-600 text-sm mt-1">{formErrors.customLocation}</p>}
           </div>
 
           {/* Project Type */}

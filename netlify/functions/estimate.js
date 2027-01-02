@@ -68,7 +68,11 @@ function validate(data) {
 
   const location = str(data.location);
   if (!location) fail('Location', 'Location is required');
-  else if (!ALLOWED_LOCATIONS.includes(location)) fail('Location', 'Invalid location selected');
+  else if (location === 'Other') {
+    const customLocation = str(data.customLocation).trim();
+    if (customLocation.length < 2 || customLocation.length > 100)
+      fail('CustomLocation', 'Location must be between 2 and 100 characters');
+  } else if (!ALLOWED_LOCATIONS.includes(location)) fail('Location', 'Invalid location selected');
 
   const projectType = str(data.projectType);
   if (!projectType) fail('ProjectType', 'Project type is required');
@@ -143,7 +147,7 @@ function buildEstimateMessage(data) {
     data.companyName ? `Company: ${data.companyName}` : null,
     `Service: ${serviceDisplay}`,
     `Phone: ${data.phone}`,
-    `Location: ${data.location}`,
+    `Location: ${data.location === 'Other' ? `Other - ${data.customLocation.trim()}` : data.location}`,
     `Project Type: ${projectType}`,
     `Preferred Contact: ${data.preferredContact || 'phone'}`,
     data.additionalNotes ? `Notes: ${data.additionalNotes}` : null,
